@@ -186,7 +186,7 @@ export function useOi() {
     setState(null);
     setRunId(id);
     setToken(tokens()[id] ?? null);
-    const res = await fetch(`/api/oi/runs/${id}`, { cache: 'no-store' }).catch(() => null);
+    const res = await fetch(`/tigranpanelwebcam/api/oi/runs/${id}`, { cache: 'no-store' }).catch(() => null);
     if (!res?.ok) {
       setError(res?.status === 404 ? 'That forecast has expired. Runs are kept for a few hours.' : 'Could not reach OI.');
       setRunId(null);
@@ -194,7 +194,7 @@ export function useOi() {
       return false;
     }
     setUrlRun(id);
-    const es = new EventSource(`/api/oi/runs/${id}/events`);
+    const es = new EventSource(`/tigranpanelwebcam/api/oi/runs/${id}/events`);
     source.current = es;
     es.onmessage = m => {
       let e: Stamped;
@@ -221,7 +221,7 @@ export function useOi() {
     setError('');
     let res: Response;
     try {
-      res = await fetch('/api/oi/runs', {
+      res = await fetch('/tigranpanelwebcam/api/oi/runs', {
         method: 'POST',
         headers: headersFor(engine, key),
         body: JSON.stringify({ question: input.question, seed: input.seed, seed_scope: input.seedScope, depth: input.depth, use_feeds: input.useFeeds }),
@@ -245,12 +245,12 @@ export function useOi() {
 
   const cancel = useCallback(async () => {
     if (!runId || !token) return;
-    await fetch(`/api/oi/runs/${runId}`, { method: 'DELETE', headers: { 'x-oi-run-token': token } }).catch(() => null);
+    await fetch(`/tigranpanelwebcam/api/oi/runs/${runId}`, { method: 'DELETE', headers: { 'x-oi-run-token': token } }).catch(() => null);
   }, [runId, token]);
 
   const inject = useCallback(async (text: string): Promise<string | null> => {
     if (!runId || !token) return 'Only the browser that started this run can steer it.';
-    const res = await fetch(`/api/oi/runs/${runId}/inject`, {
+    const res = await fetch(`/tigranpanelwebcam/api/oi/runs/${runId}/inject`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-oi-run-token': token },
       body: JSON.stringify({ text }),
@@ -261,7 +261,7 @@ export function useOi() {
 
   const ask = useCallback(async (target: string, message: string, engine: Engine, key: string): Promise<{ reply?: string; error?: string }> => {
     if (!runId) return { error: 'No run.' };
-    const res = await fetch(`/api/oi/runs/${runId}/ask`, {
+    const res = await fetch(`/tigranpanelwebcam/api/oi/runs/${runId}/ask`, {
       method: 'POST',
       headers: headersFor(engine, key),
       body: JSON.stringify({ target, message }),
@@ -297,7 +297,7 @@ export type OiClient = ReturnType<typeof useOi>;
 
 /** Checks a key by listing the models it can use. */
 export async function checkKey(provider: ProviderId, key: string): Promise<{ models: { id: string; name: string }[]; preferred: string; listed: boolean } | { error: string }> {
-  const res = await fetch('/api/oi/models', {
+  const res = await fetch('/tigranpanelwebcam/api/oi/models', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-oi-provider': provider, ...(key ? { 'x-oi-key': key } : {}) },
     body: JSON.stringify({ provider }),

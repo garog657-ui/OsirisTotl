@@ -134,7 +134,7 @@ describe('public webcam set', () => {
       // A relative path or a proxy URL here means the generator wrote a local
       // route where it meant to write somebody's site.
       expect(cam.external_url, cam.id).toMatch(/^https:\/\/[^/]+\.[a-z]{2,}/i);
-      expect(cam.external_url, cam.id).not.toContain('/api/cctv/');
+      expect(cam.external_url, cam.id).not.toContain('/tigranpanelwebcam/api/cctv/');
     }
   });
 });

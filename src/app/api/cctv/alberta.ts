@@ -10,7 +10,7 @@ import { loadIbi511Cameras, type Ibi511Source } from './ibi511';
  * Trans-Canada through Banff, and Highway 63 to Fort McMurray. Refreshing
  * stills only. The City of Edmonton's own cameras are in ./edmonton.
  *
- * These used to come from `/api/v2/get/cameras`, which now answers
+ * These used to come from `/tigranpanelwebcam/api/v2/get/cameras`, which now answers
  * `Invalid Key` to anyone without a developer key. The list behind the site's
  * own camera page carries the same cameras and asks for nothing — fifty rows
  * at a time; it answers 500 to a larger page.

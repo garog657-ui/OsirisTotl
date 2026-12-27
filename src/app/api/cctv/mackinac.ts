@@ -20,7 +20,7 @@ const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
 const PICTURES = 'https://www.mackinacbridge.org/wp-content/camimages/MacBridge_image';
 export const PAGE_URL = 'https://www.mackinacbridge.org/fares-traffic/bridge-cam/';
 /** Where a camera's feed_url sends the browser: the picture, with its time. */
-export const FRAME_ROUTE = '/api/cctv/mackinac';
+export const FRAME_ROUTE = '/tigranpanelwebcam/api/cctv/mackinac';
 /** The cameras post every minute; three hours without a picture means one has stopped. */
 export const STALE_MS = 3 * 60 * 60_000;
 /** How long one look at a picture's time is shared. */

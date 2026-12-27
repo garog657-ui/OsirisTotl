@@ -142,7 +142,7 @@ export default function WindBar({ mapRef, controls = true, particles = false, on
   // Which run, and so which times. A new run lands every six hours.
   useEffect(() => {
     let cancelled = false;
-    const load = () => fetch('/api/wind')
+    const load = () => fetch('/tigranpanelwebcam/api/wind')
       .then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((index: { run: string; times: string[] }) => {
         if (cancelled) return;
@@ -167,7 +167,7 @@ export default function WindBar({ mapRef, controls = true, particles = false, on
     if (fetching.current.size >= MAX_FETCHES || (failed.current.get(t) ?? 0) > Date.now()) return;
     const run = runRef.current;
     fetching.current.add(t);
-    fetch(`/api/wind?run=${iso(run)}&t=${iso(t)}`)
+    fetch(`/tigranpanelwebcam/api/wind?run=${iso(run)}&t=${iso(t)}`)
       .then(r => (r.ok ? r.json() : null))
       .then((field: WindField | null) => {
         if (run !== runRef.current) return;

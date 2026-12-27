@@ -221,7 +221,7 @@ export function useFingerprintSearch() {
     if (type === 'username') {
       let hits = 0;
       try {
-        const res = await fetch(`/api/osint/fingerprint?username=${encodeURIComponent(q)}`, {
+        const res = await fetch(`/tigranpanelwebcam/api/osint/fingerprint?username=${encodeURIComponent(q)}`, {
           signal: ctrl.signal,
           cache: 'no-store',
         });
@@ -296,11 +296,11 @@ export function useFingerprintSearch() {
         { id: 'mail', label: 'Mail domain', via: `DNS · ${domain}`, state: 'pending' },
       ]);
       const outcomes = await Promise.allSettled([
-        getJson(`/api/osint/leaks?email=${encodeURIComponent(q)}`).then(
+        getJson(`/tigranpanelwebcam/api/osint/leaks?email=${encodeURIComponent(q)}`).then(
           d => { settle('breach', { state: 'done', data: d }); return (d.breaches || []).length as number; },
           e => { settle('breach', { state: 'error', error: message(e) }); throw e; },
         ),
-        getJson(`/api/osint/dns?domain=${encodeURIComponent(domain)}`).then(
+        getJson(`/tigranpanelwebcam/api/osint/dns?domain=${encodeURIComponent(domain)}`).then(
           d => { settle('mail', { state: 'done', data: d }); return 0; },
           e => { settle('mail', { state: 'error', error: message(e) }); throw e; },
         ),
@@ -317,7 +317,7 @@ export function useFingerprintSearch() {
     /* ── phone: numbering-plan intelligence ── */
     setSources([{ id: 'number', label: 'Number intelligence', via: 'libphonenumber', state: 'pending' }]);
     try {
-      const d = await getJson(`/api/osint/phone?number=${encodeURIComponent(q)}`);
+      const d = await getJson(`/tigranpanelwebcam/api/osint/phone?number=${encodeURIComponent(q)}`);
       settle('number', { state: 'done', data: d });
       finish('done', d.valid ? 1 : 0);
     } catch (e) {

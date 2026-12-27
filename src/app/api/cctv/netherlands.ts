@@ -23,7 +23,7 @@ const NL_BOUNDS = { minLat: 50.7, maxLat: 53.7, minLng: 3.3, maxLng: 7.3 };
  * and returns the real JPEG.
  */
 function proxied(url: string): string {
-  return `/api/cctv/proxy?url=${encodeURIComponent(url)}`;
+  return `/tigranpanelwebcam/api/cctv/proxy?url=${encodeURIComponent(url)}`;
 }
 
 /** One record of the RWS feed. Coordinates arrive as strings. */

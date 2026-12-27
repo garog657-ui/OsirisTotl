@@ -9,7 +9,7 @@ import { loadIbi511Cameras, type Ibi511Source } from './ibi511';
  * The 400-series highways around Toronto, the QEW, Ottawa, and the long
  * northern runs of Highways 11 and 17. Refreshing stills only.
  *
- * These used to come from `/api/v2/get/cameras`, which now answers
+ * These used to come from `/tigranpanelwebcam/api/v2/get/cameras`, which now answers
  * `Invalid Key` to anyone without a developer key. The list behind the site's
  * own camera page carries the same cameras and asks for nothing.
  */

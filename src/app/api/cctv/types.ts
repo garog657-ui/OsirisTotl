@@ -36,7 +36,7 @@ export function proxiedImageUrl(url: string): string {
     return url;
   }
   return PROXY_IMAGE_HOSTS.some(h => host === h || host.endsWith('.' + h))
-    ? `/api/cctv/proxy?url=${encodeURIComponent(url)}`
+    ? `/tigranpanelwebcam/api/cctv/proxy?url=${encodeURIComponent(url)}`
     : url;
 }
 

@@ -70,15 +70,15 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
-      { url: "/favicon-16x16.png", type: "image/png", sizes: "16x16" },
-      { url: "/android-chrome-192x192.png", type: "image/png", sizes: "192x192" },
-      { url: "/android-chrome-512x512.png", type: "image/png", sizes: "512x512" },
+      { url: "/tigranpanelwebcam/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/tigranpanelwebcam/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+      { url: "/tigranpanelwebcam/android-chrome-192x192.png", type: "image/png", sizes: "192x192" },
+      { url: "/tigranpanelwebcam/android-chrome-512x512.png", type: "image/png", sizes: "512x512" },
     ],
     apple: [
       { url: "/apple-touch-icon.png", sizes: "180x180" },
     ],
-    shortcut: "/favicon.ico",
+    shortcut: "/tigranpanelwebcam/favicon.ico",
     other: [
       {
         rel: "apple-touch-icon-precomposed",
@@ -86,7 +86,7 @@ export const metadata: Metadata = {
       },
     ],
   },
-  manifest: "/site.webmanifest",
+  manifest: "/tigranpanelwebcam/site.webmanifest",
   alternates: {
     canonical: SITE_URL,
   },
@@ -184,9 +184,9 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+        <link rel="icon" href="/tigranpanelwebcam/favicon.ico" sizes="any" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/tigranpanelwebcam/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/tigranpanelwebcam/favicon-16x16.png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="canonical" href={SITE_URL} />
         

@@ -22,7 +22,7 @@ export const CAMERAS_URL = 'https://www.tarktee.ee/tarktee/rest/services/tram/ro
 /** Where the map's pictures live; image_path is relative to it. */
 const IMAGE_BASE = 'https://www.tarktee.ee/images/';
 /** Where a camera's feed_url sends the browser: the current picture. */
-export const FRAME_ROUTE = '/api/cctv/estonia';
+export const FRAME_ROUTE = '/tigranpanelwebcam/api/cctv/estonia';
 
 /** A camera posts every ten minutes or so; three hours without a picture means it has stopped. */
 export const STALE_MS = 3 * 60 * 60 * 1000;

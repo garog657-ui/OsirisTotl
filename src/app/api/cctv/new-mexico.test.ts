@@ -28,7 +28,7 @@ describe('New Mexico cameras', () => {
       name: 'I-25 @ Lower La Bajada',
       city: 'Santa Fe, New Mexico',
       country: 'US',
-      feed_url: '/api/cctv/proxy?url=http%3A%2F%2Fss.nmroads.com%2Fsnapshots%2Fi25_lowerlabajada.jpg',
+      feed_url: '/tigranpanelwebcam/api/cctv/proxy?url=http%3A%2F%2Fss.nmroads.com%2Fsnapshots%2Fi25_lowerlabajada.jpg',
       source: 'NMDOT',
     });
     expect(mapNmRoadsCamera(nm('x', { grouping: 'Statewide' }))?.city).toBe('New Mexico');

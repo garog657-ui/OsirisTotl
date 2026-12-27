@@ -129,7 +129,7 @@ export function CameraCard({ camera, onClose, onLocate, fullscreen, onFullscreen
   useEffect(() => {
     if (!resolveKey) return;
     let live = true;
-    fetch(`/api/cctv/resolve?url=${encodeURIComponent(resolveKey)}`)
+    fetch(`/tigranpanelwebcam/api/cctv/resolve?url=${encodeURIComponent(resolveKey)}`)
       .then(r => r.json())
       .then(d => { if (live) setResolution({ key: resolveKey, embed: d?.embeddable ? d.embedUrl : null, offline: d?.kind === 'offline' || d?.kind === 'missing', kind: d?.kind }); })
       // A resolver failure is not a broken camera — it falls back to the link.

@@ -57,10 +57,10 @@ describe('Estonian road cameras', () => {
       name: 'Jõhvi road camera',
       city: 'Jõhvi',
       country: 'Estonia',
-      feed_url: '/api/cctv/estonia?id=94',
+      feed_url: '/tigranpanelwebcam/api/cctv/estonia?id=94',
       source: 'Transpordiamet',
     });
-    expect(stillOf(cam as unknown as Record<string, unknown>)).toBe('/api/cctv/estonia?id=94');
+    expect(stillOf(cam as unknown as Record<string, unknown>)).toBe('/tigranpanelwebcam/api/cctv/estonia?id=94');
   });
 
   it('redirects to the current picture, sharing one lookup a minute', async () => {

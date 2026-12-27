@@ -54,7 +54,7 @@ function ChainBriefInner() {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch(`/api/chain/daily?days=${d}${force ? '&refresh=1' : ''}`, { cache: 'no-store' });
+      const res = await fetch(`/tigranpanelwebcam/api/chain/daily?days=${d}${force ? '&refresh=1' : ''}`, { cache: 'no-store' });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Brief unavailable');
       setBrief(data);
@@ -82,7 +82,7 @@ function ChainBriefInner() {
     setAiLoading(true);
     setAi('');
     try {
-      const res = await fetch('/api/ai/overview', {
+      const res = await fetch('/tigranpanelwebcam/api/ai/overview', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ mode: 'chain', payload: { brief: briefRef.current } }),

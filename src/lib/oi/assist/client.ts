@@ -113,7 +113,7 @@ export function useAssist(deps: AssistDeps) {
         signal: ctrl.signal,
         context,
         step: async (messages, ctx, signal) => {
-          const res = await fetch('/api/oi/assist', { method: 'POST', headers: headersFor(auth.engine, auth.key), body: JSON.stringify({ messages, context: ctx }), signal });
+          const res = await fetch('/tigranpanelwebcam/api/oi/assist', { method: 'POST', headers: headersFor(auth.engine, auth.key), body: JSON.stringify({ messages, context: ctx }), signal });
           if (!res.ok) throw new Error(await errorOf(res));
           const { step } = await res.json() as { step: { say?: string; actions?: Call[]; done?: boolean } };
           return { say: step.say ?? '', calls: Array.isArray(step.actions) ? step.actions : [], done: step.done !== false };

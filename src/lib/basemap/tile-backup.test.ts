@@ -2,8 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { BASEMAP_PROTOCOL, CARTO_BACKUP_TILES, basemapRequestUrl, basemapTileLoader, cartoBackupUrl } from './tile-backup';
 
 const ORIGIN = 'https://www.osirisai.live';
-const PATH = '/api/basemap/tiles/protomaps-20261125/12/2046/1362';
-const BACKUP = `/api/proxy-tiles?url=${encodeURIComponent(`${CARTO_BACKUP_TILES}/12/2046/1362.mvt`)}`;
+const PATH = '/tigranpanelwebcam/api/basemap/tiles/protomaps-20261125/12/2046/1362';
+const BACKUP = `/tigranpanelwebcam/api/proxy-tiles?url=${encodeURIComponent(`${CARTO_BACKUP_TILES}/12/2046/1362.mvt`)}`;
 
 /** A fetch that answers each URL from the table ('hang' never answers), stops when its signal does, and notes what was asked. */
 function fakeFetch(answers: Record<string, Response | Error | 'hang'>) {
@@ -41,7 +41,7 @@ describe('naming basemap tiles for the map', () => {
 
   it('finds CARTO’s copy of a tile only for basemap tiles', () => {
     expect(cartoBackupUrl(PATH)).toBe(BACKUP);
-    expect(cartoBackupUrl('/api/basemap/fonts/Open Sans Regular/0-255')).toBeNull();
+    expect(cartoBackupUrl('/tigranpanelwebcam/api/basemap/fonts/Open Sans Regular/0-255')).toBeNull();
   });
 });
 

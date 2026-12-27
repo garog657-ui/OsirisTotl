@@ -33,7 +33,7 @@ describe('Traffic Scotland cameras', () => {
   it('maps a site to a camera whose picture comes from the picture route', () => {
     expect(mapScotlandSite({ sid: '1', title: 'M8  Kingston Br', lat: '55.852826000000', lng: '-4.270806100000', region: 'Strathclyde' })).toEqual({
       id: 'scot-1', lat: 55.852826, lng: -4.270806, name: 'M8 Kingston Br', city: 'Strathclyde, Scotland', country: 'United Kingdom',
-      feed_url: '/api/cctv/scotland/picture?sid=1', source: 'Traffic Scotland',
+      feed_url: '/tigranpanelwebcam/api/cctv/scotland/picture?sid=1', source: 'Traffic Scotland',
     });
     expect(mapScotlandSite({ sid: 'x', lat: '55.8', lng: '-4.2' })).toBeNull();
     expect(mapScotlandSite({ sid: '3', lat: '51.5', lng: '-0.1' })).toBeNull();

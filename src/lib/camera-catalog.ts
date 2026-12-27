@@ -17,7 +17,7 @@ export function loadCameraCatalog(onBatch: (cameras: CatalogCamera[]) => void, o
     let remaining = regions;
     try {
       const query = new URLSearchParams({ region: regions.join(',') });
-      const response = await fetch(`/api/cctv?${query}`, { signal: controller.signal, cache: 'no-store' });
+      const response = await fetch(`/tigranpanelwebcam/api/cctv?${query}`, { signal: controller.signal, cache: 'no-store' });
       if (!response.ok) throw new Error(`Camera catalogue HTTP ${response.status}`);
       const data = await response.json();
       if (!Array.isArray(data.cameras)) throw new Error('Invalid camera catalogue');

@@ -97,7 +97,7 @@ function useLiveFix(icao24: string, first: LiveFix): { fix: LiveFix; missing: bo
       let wait = POLL_MS;
       if (!document.hidden) {
         try {
-          const r = await fetch(`/api/aircraft/live?icao24=${encodeURIComponent(icao24)}`);
+          const r = await fetch(`/tigranpanelwebcam/api/aircraft/live?icao24=${encodeURIComponent(icao24)}`);
           if (r.status === 503) wait = BUSY_MS;
           else if (!r.ok) { wait = NONE_MS; if (r.status === 404 && !gone) setMissing(true); }
           else {
@@ -134,7 +134,7 @@ export default function AircraftCard({ ac, onClose, onMap, onPick }: {
   const [identity, setIdentity] = useState<Identity | null | 'none'>(null);
   useEffect(() => {
     let gone = false;
-    fetch(`/api/aircraft?icao24=${encodeURIComponent(ac.icao24)}`)
+    fetch(`/tigranpanelwebcam/api/aircraft?icao24=${encodeURIComponent(ac.icao24)}`)
       .then(r => (r.ok ? r.json() : null))
       .then(d => { if (!gone) setIdentity(d && !d.error ? d : 'none'); })
       .catch(() => { if (!gone) setIdentity('none'); });
@@ -152,7 +152,7 @@ export default function AircraftCard({ ac, onClose, onMap, onPick }: {
       lng: String(ac.feed.lng),
       speed: String(ac.feed.speed_knots ?? 0),
     });
-    fetch(`/api/flight-route?${params}`)
+    fetch(`/tigranpanelwebcam/api/flight-route?${params}`)
       .then(r => (r.ok ? r.json() : null))
       .then(d => { if (!gone) setRoute(d?.found ? d : 'none'); })
       .catch(() => { if (!gone) setRoute('none'); });

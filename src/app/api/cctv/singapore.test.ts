@@ -43,7 +43,7 @@ describe('Singapore cameras', () => {
         name: 'Woodlands Causeway (Towards Johor)',
         city: 'Singapore',
         country: 'Singapore',
-        feed_url: '/api/cctv/singapore?id=2701',
+        feed_url: '/tigranpanelwebcam/api/cctv/singapore?id=2701',
         source: 'LTA Singapore',
       },
       expect.objectContaining({ id: 'sin-9999', name: 'Camera 9999' }),
@@ -106,6 +106,6 @@ describe('Singapore cameras', () => {
   });
 
   it('keeps Singapore cameras readable by the frame detector', () => {
-    expect(stillOf({ feed_url: '/api/cctv/singapore?id=2701' })).toBe('/api/cctv/singapore?id=2701');
+    expect(stillOf({ feed_url: '/tigranpanelwebcam/api/cctv/singapore?id=2701' })).toBe('/tigranpanelwebcam/api/cctv/singapore?id=2701');
   });
 });

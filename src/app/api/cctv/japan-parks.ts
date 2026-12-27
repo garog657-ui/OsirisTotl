@@ -26,7 +26,7 @@ export const LIST_URL = `${SITE}index_en.php`;
 /** A camera's own page, less its number. */
 export const PAGE_URL = `${SITE}view_new_en.php?no=`;
 /** Where a camera's feed_url sends the browser: the current picture. */
-export const FRAME_ROUTE = '/api/cctv/japan-parks';
+export const FRAME_ROUTE = '/tigranpanelwebcam/api/cctv/japan-parks';
 
 /** The cameras post hourly; three hours without a picture means it is night or the camera has stopped. */
 export const STALE_MS = 3 * 60 * 60_000;

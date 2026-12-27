@@ -26,7 +26,7 @@ describe('Seoul cameras', () => {
       name: '(남산)경리단길',
       city: 'Seoul',
       country: 'South Korea',
-      stream_url: '/api/cctv/stream?src=seoul&cam=113',
+      stream_url: '/tigranpanelwebcam/api/cctv/stream?src=seoul&cam=113',
       stream_type: 'hls',
       source: 'Seoul TOPIS',
     });

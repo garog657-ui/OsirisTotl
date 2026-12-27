@@ -21,7 +21,7 @@ import type { CctvCamera } from './types';
 const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
 export const CAMERAS_URL = 'https://app.mobilitat.ad/api/v1/cameras';
 /** Where a camera's stream_url sends the browser: its current loop. */
-export const LOOP_ROUTE = '/api/cctv/andorra';
+export const LOOP_ROUTE = '/tigranpanelwebcam/api/cctv/andorra';
 export const LOOP_MS = 5 * 60 * 1000;
 /** The only place a loop may come from. */
 const IMAGE_BASE = 'https://imgs.mobilitat.ad/prod/';

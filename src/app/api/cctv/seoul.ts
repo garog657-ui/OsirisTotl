@@ -41,7 +41,7 @@ export function mapTopisCamera(r: TopisCameraRow): CctvCamera | null {
     name: r.camName?.replace(/\s+/g, ' ').trim() || `Seoul camera ${id}`,
     city: 'Seoul',
     country: 'South Korea',
-    stream_url: `/api/cctv/stream?src=seoul&cam=${id}`,
+    stream_url: `/tigranpanelwebcam/api/cctv/stream?src=seoul&cam=${id}`,
     stream_type: 'hls',
     source: 'Seoul TOPIS',
   };

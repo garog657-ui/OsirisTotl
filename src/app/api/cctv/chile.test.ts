@@ -95,11 +95,11 @@ describe("Chile's aerodrome cameras", () => {
     expect(await fetchChileCameras()).toEqual([
       {
         id: 'cl-dgac-7', lat: -18.348611, lng: -70.338611, name: 'Chacalluta aerodrome, towards the south-west',
-        city: 'Arica', country: 'Chile', feed_url: '/api/cctv/chile?id=7', source: 'DGAC Chile',
+        city: 'Arica', country: 'Chile', feed_url: '/tigranpanelwebcam/api/cctv/chile?id=7', source: 'DGAC Chile',
       },
       {
         id: 'cl-dgac-99', lat: -53.253611, lng: -70.319167, name: 'Capitán Fuentes Martinez aerodrome, towards the east',
-        city: 'Porvenir', country: 'Chile', feed_url: '/api/cctv/chile?id=99', source: 'DGAC Chile',
+        city: 'Porvenir', country: 'Chile', feed_url: '/tigranpanelwebcam/api/cctv/chile?id=99', source: 'DGAC Chile',
       },
     ]);
   });
@@ -145,6 +145,6 @@ describe("Chile's aerodrome cameras", () => {
   });
 
   it('gives AI ANALYZE the picture behind the link', () => {
-    expect(stillOf({ feed_url: '/api/cctv/chile?id=7' })).toBe('/api/cctv/chile?id=7');
+    expect(stillOf({ feed_url: '/tigranpanelwebcam/api/cctv/chile?id=7' })).toBe('/tigranpanelwebcam/api/cctv/chile?id=7');
   });
 });

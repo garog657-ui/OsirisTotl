@@ -15,7 +15,7 @@ export function useLiveVideoId(url: string | null | undefined): string | null | 
   useEffect(() => {
     if (!page) return;
     let live = true;
-    fetch(`/api/cctv/resolve?url=${encodeURIComponent(page)}`)
+    fetch(`/tigranpanelwebcam/api/cctv/resolve?url=${encodeURIComponent(page)}`)
       .then(r => r.json())
       .then(d => {
         const id = d?.embeddable && typeof d.videoId === 'string' && YOUTUBE_ID.test(d.videoId) ? d.videoId : null;

@@ -160,7 +160,7 @@ export default function SearchBar({ onLocate, center = null, onClose, onDirectio
       return;
     }
     try {
-      const d = await (await fetch('/api/geo')).json();
+      const d = await (await fetch('/tigranpanelwebcam/api/geo')).json();
       if (d?.lat && d?.lon) {
         onLocate(d.lat, d.lon, 11);
         setLocating(false);

@@ -18,7 +18,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('/api/earthquakes/mexico', () => {
+describe('/tigranpanelwebcam/api/earthquakes/mexico', () => {
   it('reads SSN once for every request in the cache window, including concurrent ones', async () => {
     vi.useFakeTimers({ now: Date.parse('2026-12-13T10:00:00Z') });
     const fetcher = vi.fn(page(html(row('2026-12-13T09:42:02'))));

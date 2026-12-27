@@ -83,7 +83,7 @@ describe("Japan's national park cameras", () => {
     institute({ 43: cameraPage(43, '20261225110004000'), 123: cameraPage(123, '20261225080000000') });
     expect(await fetchJapanParkCameras()).toEqual([{
       id: 'jp-park-43', lat: 35.340687, lng: 138.553228, name: 'Mt. Fuji as viewed from Lake Tanukiko', city: 'Kanto',
-      country: 'Japan', feed_url: '/api/cctv/japan-parks?id=43', external_url: `${PAGE_URL}43`, source: 'Ministry of the Environment, Japan',
+      country: 'Japan', feed_url: '/tigranpanelwebcam/api/cctv/japan-parks?id=43', external_url: `${PAGE_URL}43`, source: 'Ministry of the Environment, Japan',
     }]);
   });
 

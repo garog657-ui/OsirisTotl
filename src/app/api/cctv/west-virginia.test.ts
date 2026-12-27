@@ -14,7 +14,7 @@ describe('West Virginia DOT cameras (generated catalogue)', () => {
       expect(c.lng).toBeGreaterThan(-82.7);
       expect(c.lng).toBeLessThan(-77.6);
       expect(c.stream_type).toBe('hls');
-      expect(c.stream_url).toBe(`/api/cctv/stream?src=wv&cam=${id}`);
+      expect(c.stream_url).toBe(`/tigranpanelwebcam/api/cctv/stream?src=wv&cam=${id}`);
       expect(c.name).not.toMatch(/^\[/);
     }
   });

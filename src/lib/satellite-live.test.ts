@@ -6,8 +6,8 @@ const eph = (points: Ephemeris['points']): Ephemeris => ({ from: T0, stepS: 10, 
 
 describe('orbitUrl', () => {
   it('asks around the current minute, so a minute of visitors share one answer', () => {
-    expect(orbitUrl('25544', T0 + 59_999)).toBe(`/api/satellites/orbit?id=25544&t=${T0}`);
-    expect(orbitUrl('25544', T0 + 60_000)).toBe(`/api/satellites/orbit?id=25544&t=${T0 + 60_000}`);
+    expect(orbitUrl('25544', T0 + 59_999)).toBe(`/tigranpanelwebcam/api/satellites/orbit?id=25544&t=${T0}`);
+    expect(orbitUrl('25544', T0 + 60_000)).toBe(`/tigranpanelwebcam/api/satellites/orbit?id=25544&t=${T0 + 60_000}`);
   });
 });
 

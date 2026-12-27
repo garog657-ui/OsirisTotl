@@ -568,7 +568,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
     const styleUrl = `${origin}/tigranpanelwebcam/api/basemap/style`;
 
     const container = containerRef.current;
-    maplibregl.setWorkerUrl(`/vendor/maplibre/${maplibregl.getVersion()}/maplibre-gl-worker.mjs`);
+    maplibregl.setWorkerUrl(new URL("/tigranpanelwebcam/maplibre/maplibre-gl-worker.mjs", window.location.origin).href);
     maplibregl.addProtocol(BASEMAP_PROTOCOL, basemapTileLoader());
     /* Open on the whole globe, turned to the viewer's side of it. The UTC
        offset is a free, instant stand-in for longitude (15° an hour), so the
@@ -2869,7 +2869,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch('/api/conflicts');
+        const res = await fetch('/tigranpanelwebcam/api/conflicts');
         if (cancelled) return;
         if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
         const conflictData = await res.json();

@@ -35,7 +35,7 @@ describe('Andorra cameras', () => {
       name: 'CG2 / PK 18+350 (Soldeu Nord)',
       city: 'Andorra',
       country: 'Andorra',
-      stream_url: '/api/cctv/andorra?img=Soldeu.gif',
+      stream_url: '/tigranpanelwebcam/api/cctv/andorra?img=Soldeu.gif',
       stream_type: 'mjpeg',
       source: "Mobilitat, Govern d'Andorra",
     });

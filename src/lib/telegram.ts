@@ -286,7 +286,7 @@ export function parseChannelPage(html: string, channel: string): TelegramPost[] 
     // "X pinned a photo", "Channel name was changed to …" — chrome, not intel.
     if (/class="tgme_widget_message\b[^"]*\bservice_message\b/.test(post)) continue;
 
-    const dataPost = post.match(/data-post="([^"]+\/\d+)"/)?.[1];
+    const dataPost = post.match(/tigranpanelwebcam/data-post="([^"]+\/\d+)"/)?.[1];
     const publishedAt = post.match(/class="tgme_widget_message_date"[^>]*>\s*<time datetime="([^"]+)"/)?.[1];
     if (!dataPost || !publishedAt || Number.isNaN(Date.parse(publishedAt))) continue;
 

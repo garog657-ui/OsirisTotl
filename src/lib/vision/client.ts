@@ -106,7 +106,7 @@ export interface Grab {
   media?: number;
 }
 
-const frameUrl = (cameraId: string) => `/api/cctv/frame?id=${encodeURIComponent(cameraId)}`;
+const frameUrl = (cameraId: string) => `/tigranpanelwebcam/api/cctv/frame?id=${encodeURIComponent(cameraId)}`;
 
 /** A frame fetched ahead of the click that will want it, and when. */
 let early: { id: string; at: number; res: Promise<Response> } | null = null;

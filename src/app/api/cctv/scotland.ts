@@ -52,7 +52,7 @@ export function mapScotlandSite(s: ScotlandSite): CctvCamera | null {
     name: s.title?.replace(/\s+/g, ' ').trim() || `Traffic Scotland camera ${sid}`,
     city: region ? `${region}, Scotland` : 'Scotland',
     country: 'United Kingdom',
-    feed_url: `/api/cctv/scotland/picture?sid=${sid}`,
+    feed_url: `/tigranpanelwebcam/api/cctv/scotland/picture?sid=${sid}`,
     source: 'Traffic Scotland',
   };
 }

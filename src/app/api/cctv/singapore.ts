@@ -27,9 +27,9 @@ const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
 export const TRAFFIC_IMAGES_URL = 'https://api.data.gov.sg/v1/transport/traffic-images';
 /** The only place a picture link may point. */
 const IMAGE_ORIGIN = 'https://images.data.gov.sg';
-const IMAGE_PATH = '/api/traffic-images/';
+const IMAGE_PATH = '/tigranpanelwebcam/api/traffic-images/';
 /** Where a camera's feed_url sends the browser: the current picture. */
-export const FRAME_ROUTE = '/api/cctv/singapore';
+export const FRAME_ROUTE = '/tigranpanelwebcam/api/cctv/singapore';
 
 /** A camera posts every few minutes; an hour without a picture means it has stopped. */
 export const STALE_MS = 60 * 60 * 1000;

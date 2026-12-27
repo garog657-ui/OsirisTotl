@@ -488,7 +488,7 @@ export default function DirectionsBar({ onRoute, onLocate, onClose, center = nul
       const avoidList = Object.entries(av).filter(([, on]) => on).map(([k]) => k);
       const avoidParam = avoidList.length ? `&avoid=${avoidList.join(',')}` : '';
       const res = await fetch(
-        `/api/directions?from=${a.lat},${a.lng}&to=${b.lat},${b.lng}&mode=${m}${viaParam}${avoidParam}`,
+        `/tigranpanelwebcam/api/directions?from=${a.lat},${a.lng}&to=${b.lat},${b.lng}&mode=${m}${viaParam}${avoidParam}`,
       );
       const data = await res.json();
       if (!res.ok || data.error) {
@@ -598,7 +598,7 @@ export default function DirectionsBar({ onRoute, onLocate, onClose, center = nul
     }
 
     try {
-      const res = await fetch('/api/geo');
+      const res = await fetch('/tigranpanelwebcam/api/geo');
       const d = await res.json();
       if (d?.lat && d?.lon) {
         apply(d.lat, d.lon, d.city ? `Near ${d.city}` : 'Approximate location');

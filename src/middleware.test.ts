@@ -5,7 +5,7 @@ import { config } from './middleware';
 import { version as maplibreVersion } from 'maplibre-gl/package.json';
 
 const vendorDir = fileURLToPath(new URL('../public/vendor/maplibre/', import.meta.url));
-const workerPath = `/vendor/maplibre/${maplibreVersion}/maplibre-gl-worker.mjs`;
+const workerPath = `/tigranpanelwebcam/vendor/maplibre/${maplibreVersion}/maplibre-gl-worker.mjs`;
 
 /* PR #330 moved the MapLibre worker out of the bundle and onto a self-hosted
    public/ path. When that file is not retrievable the canvas and the
@@ -30,13 +30,13 @@ describe('map runtime assets', () => {
 
   it('does not put analytics in front of the map worker, its sibling, or the basemap style', () => {
     expect(matches(workerPath)).toBe(false);
-    expect(matches(`/vendor/maplibre/${maplibreVersion}/maplibre-gl-shared.mjs`)).toBe(false);
+    expect(matches(`/tigranpanelwebcam/vendor/maplibre/${maplibreVersion}/maplibre-gl-shared.mjs`)).toBe(false);
     expect(matches('/dark-matter-style.json')).toBe(false);
   });
 
   it('still counts page views', () => {
     expect(matches('/')).toBe(true);
     expect(matches('/merch')).toBe(true);
-    expect(matches('/api/cctv')).toBe(false);
+    expect(matches('/tigranpanelwebcam/api/cctv')).toBe(false);
   });
 });

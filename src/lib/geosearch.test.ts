@@ -244,8 +244,8 @@ describe('lookups from the browser', () => {
     wikidata: () => Promise<unknown>,
     geocoder: () => Promise<unknown> = () => json({ results: [] }, 501),
   ) => fetchMock.mockImplementation((url: string) =>
-    url === '/places.json' ? json(JSON.parse(PLACES))
-      : url.startsWith('/api/geosearch?') ? geocoder()
+    url === '/tigranpanelwebcam/places.json' ? json(JSON.parse(PLACES))
+      : url.startsWith('/tigranpanelwebcam/api/geosearch?') ? geocoder()
         : url.startsWith('https://en.wikipedia.org/') ? wikipedia()
           : url.startsWith('https://www.wikidata.org/') ? wikidata()
             : Promise.reject(new Error(`unexpected request: ${url}`)));
@@ -298,7 +298,7 @@ describe('lookups from the browser', () => {
     const found = await geo.searchPlaces('heathrow', { lat: 51.4712, lng: -0.4543 });
 
     expect(found[0]).toMatchObject({ name: 'Heathrow Airport', kind: 'poi' });
-    expect(asked('/api/geosearch?')[0][0]).toBe('/api/geosearch?q=heathrow&lat=51.5&lng=-0.5');
+    expect(asked('/tigranpanelwebcam/api/geosearch?')[0][0]).toBe('/tigranpanelwebcam/api/geosearch?q=heathrow&lat=51.5&lng=-0.5');
     expect(asked('https://')).toHaveLength(0);
   });
 
@@ -322,7 +322,7 @@ describe('lookups from the browser', () => {
     expect((await geo.searchPlaces('lisb'))[0]).toMatchObject({ name: 'Lisbon' });
     await geo.searchPlaces('lisbo');
 
-    expect(asked('/api/geosearch?')).toHaveLength(2);
+    expect(asked('/tigranpanelwebcam/api/geosearch?')).toHaveLength(2);
     expect(asked('https://en.wikipedia.org/')).toHaveLength(2);
   });
 
@@ -332,7 +332,7 @@ describe('lookups from the browser', () => {
     await geo.searchPlaces('lisb');
     await geo.searchPlaces('lisbo');
 
-    expect(asked('/api/geosearch?')).toHaveLength(1);
+    expect(asked('/tigranpanelwebcam/api/geosearch?')).toHaveLength(1);
     expect(asked('https://www.wikidata.org/')).toHaveLength(2);
   });
 
@@ -350,6 +350,6 @@ describe('lookups from the browser', () => {
 
     expect((await geo.placeAt(48.8566, 2.3522))?.label).toBe('Paris, Île-de-France, France');
     expect(await geo.placeAt(0, -30)).toBeNull();
-    expect(fetchMock.mock.calls.every(([url]) => url === '/places.json')).toBe(true);
+    expect(fetchMock.mock.calls.every(([url]) => url === '/tigranpanelwebcam/places.json')).toBe(true);
   });
 });

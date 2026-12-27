@@ -271,7 +271,7 @@ export async function identifyVehicles(camera: VisionCamera): Promise<void> {
   set(id, { ...current, identify: { status: 'working', byIndex: {} } });
   try {
     const crops = await cropsOf(frame, picked.map(i => a.detections[i].box), a);
-    const res = await fetch('/api/oi/identify', {
+    const res = await fetch('/tigranpanelwebcam/api/oi/identify', {
       method: 'POST',
       headers: { 'content-type': 'application/json', ...headersFor(engine, key) },
       body: JSON.stringify({ camera: camera.name, crops: crops.map((image, j) => ({ n: j + 1, image })) }),

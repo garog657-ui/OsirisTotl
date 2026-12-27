@@ -29,7 +29,7 @@ const BOUNDS = { minLat: 49.4, maxLat: 50.2, minLng: 5.7, maxLng: 6.6 };
 /** Camera number → the name CITA's webcam pages give its view. Exported for tests. */
 export function parseNames(html: string): Map<string, string> {
   const names = new Map<string, string>();
-  for (const [, n, title] of html.matchAll(/data-cam="cam-(\d+)"\s+data-title="([^"]+)"/g)) {
+  for (const [, n, title] of html.matchAll(/tigranpanelwebcam/data-cam="cam-(\d+)"\s+data-title="([^"]+)"/g)) {
     const name = title.replace(/&amp;/g, '&').replace(/&#039;|&apos;/g, "'").replace(/\s+/g, ' ').trim();
     if (name) names.set(n, name);
   }

@@ -57,7 +57,7 @@ describe('parseLithuania', () => {
       city: 'Vilnius',
       country: 'Lithuania',
       feed_url:
-        '/api/cctv/proxy?url=https%3A%2F%2Feismoinfo.lt%2Feismoinfo-backend%2Fimage-provider%2Fcamera%2Flast%3Fid%3D72',
+        '/tigranpanelwebcam/api/cctv/proxy?url=https%3A%2F%2Feismoinfo.lt%2Feismoinfo-backend%2Fimage-provider%2Fcamera%2Flast%3Fid%3D72',
       stream_type: 'jpg',
       external_url: 'https://eismoinfo.lt/#!/vkr/72',
       source: 'Via Lietuva',
@@ -67,7 +67,7 @@ describe('parseLithuania', () => {
   it('routes the feed through the proxy with the ?id= preserved', () => {
     const [cam] = parseLithuania(layer(feature()), [entry()], NOW);
     expect(cam.feed_url).toMatch(/^\/api\/cctv\/proxy\?url=/);
-    const inner = decodeURIComponent(cam.feed_url!.replace('/api/cctv/proxy?url=', ''));
+    const inner = decodeURIComponent(cam.feed_url!.replace('/tigranpanelwebcam/api/cctv/proxy?url=', ''));
     expect(inner).toBe('https://eismoinfo.lt/eismoinfo-backend/image-provider/camera/last?id=72');
   });
 

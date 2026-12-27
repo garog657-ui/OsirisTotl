@@ -17,7 +17,7 @@ import type { CctvCamera } from './types';
 const UA = 'OSIRIS/5.0 (+https://osirisai.live)';
 export const PAGE_URL = 'https://www.gw.govt.nz/environment/harbours-and-coasts/wellington-heads-webcams-and-harbour-radio/';
 /** Where a camera's feed_url sends the browser: the current picture. */
-export const FRAME_ROUTE = '/api/cctv/wellington';
+export const FRAME_ROUTE = '/tigranpanelwebcam/api/cctv/wellington';
 /** Pictures come every five to ten minutes; three hours without one means the cameras have stopped. */
 export const STALE_MS = 3 * 60 * 60_000;
 /** How long one look at the page is shared, and how soon a failed one is tried again. */

@@ -154,7 +154,7 @@ describe('fetchSwedenCameras', () => {
     let cameraCalls = 0;
     const base = upstreams();
     vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
-      if (String(input).endsWith('/api/v1/cameras') && cameraCalls++ === 0) return new Response('', { status: 504 });
+      if (String(input).endsWith('/tigranpanelwebcam/api/v1/cameras') && cameraCalls++ === 0) return new Response('', { status: 504 });
       return base(input);
     }));
     expect((await fetchSwedenCameras()).filter(c => c.source === 'Trafikverket')).toHaveLength(1);

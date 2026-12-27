@@ -5,7 +5,7 @@ import type { CctvCamera } from './types';
 const camera = (name: string): CctvCamera => ({
   id: `txdot-HOU-${name}`, lat: 29.765444, lng: -95.367628,
   name, city: 'Houston', country: 'US', source: 'TxDOT',
-  feed_url: '/api/cctv/texas/snapshot?district=HOU&id=old',
+  feed_url: '/tigranpanelwebcam/api/cctv/texas/snapshot?district=HOU&id=old',
   stream_type: 'jpg',
 });
 

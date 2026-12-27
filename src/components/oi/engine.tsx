@@ -312,7 +312,7 @@ export function AskForm({ ready, providerName, onRun, onKey }: { ready: boolean;
   const [trending, setTrending] = useState<{ question: string; probability: number; event: string; url: string }[]>([]);
   useEffect(() => {
     const ctl = new AbortController();
-    fetch('/api/oi/trending', { signal: ctl.signal })
+    fetch('/tigranpanelwebcam/api/oi/trending', { signal: ctl.signal })
       .then(r => (r.ok ? r.json() : null))
       .then(j => { if (Array.isArray(j?.items)) setTrending(j.items); })
       .catch(() => { /* suggestions are a nicety: none is fine */ });

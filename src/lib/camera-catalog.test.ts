@@ -15,7 +15,7 @@ describe('progressive camera catalogue', () => {
     await vi.advanceTimersByTimeAsync(0);
     expect(cameras).toEqual([{ id: 'london' }]);
     await vi.advanceTimersByTimeAsync(15_000);
-    expect(fetcher.mock.calls[1][0]).toBe('/api/cctv?region=canada');
+    expect(fetcher.mock.calls[1][0]).toBe('/tigranpanelwebcam/api/cctv?region=canada');
     expect(cameras).toEqual([{ id: 'london' }, { id: 'ottawa' }]);
     await vi.advanceTimersByTimeAsync(120_000);
     expect(fetcher).toHaveBeenCalledTimes(2);

@@ -223,7 +223,7 @@ export default function RainBar({ mapRef, mapStyle, controls = true, onOff }: {
   // The frames. A new one lands every ten minutes.
   useEffect(() => {
     let cancelled = false;
-    const load = () => fetch('/api/rain')
+    const load = () => fetch('/tigranpanelwebcam/api/rain')
       .then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((body: Radar) => {
         if (cancelled || !body?.frames?.length) return;

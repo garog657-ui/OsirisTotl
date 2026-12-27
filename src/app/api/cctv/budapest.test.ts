@@ -34,7 +34,7 @@ describe('Budapest cameras', () => {
       name: 'Bocskai út - Fehérvári út (Petőfi híd felé)',
       city: 'Budapest',
       country: 'Hungary',
-      feed_url: '/api/cctv/budapest/picture?id=10121',
+      feed_url: '/tigranpanelwebcam/api/cctv/budapest/picture?id=10121',
       source: 'Budapest Közút',
     });
   });

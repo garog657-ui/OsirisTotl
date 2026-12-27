@@ -31,7 +31,7 @@ const BASE = 'https://www.road-info-prvs.mlit.go.jp/roadinfo';
 export const BUREAUS = ['81', '82', '83', '84', '85', '86', '87', '88', '89', '90'];
 const AT_ONCE = 4;
 /** Where a camera's feed_url sends the browser: the current picture. */
-export const FRAME_ROUTE = '/api/cctv/japan-roads';
+export const FRAME_ROUTE = '/tigranpanelwebcam/api/cctv/japan-roads';
 
 /** A camera posts every 15 minutes or so; three hours without a picture means it has stopped. */
 export const STALE_MS = 3 * 60 * 60 * 1000;

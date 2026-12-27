@@ -38,7 +38,7 @@ describe('Mackinac Bridge cameras', () => {
     expect(cams.map(c => c.id)).toEqual(['mackinac-1', 'mackinac-3', 'mackinac-5']);
     expect(cams[0]).toEqual({
       id: 'mackinac-1', lat: 45.848344, lng: -84.723123, name: 'Mackinac Bridge from the Administration Building', city: 'St. Ignace',
-      country: 'US', feed_url: '/api/cctv/mackinac?id=1', external_url: PAGE_URL, source: 'Mackinac Bridge Authority',
+      country: 'US', feed_url: '/tigranpanelwebcam/api/cctv/mackinac?id=1', external_url: PAGE_URL, source: 'Mackinac Bridge Authority',
     });
   });
 

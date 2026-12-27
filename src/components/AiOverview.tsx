@@ -162,7 +162,7 @@ export default function AiOverview({
     setError(null);
     const sig = signature;
     try {
-      const res = await fetch('/api/ai/overview', {
+      const res = await fetch('/tigranpanelwebcam/api/ai/overview', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ mode, payload }),

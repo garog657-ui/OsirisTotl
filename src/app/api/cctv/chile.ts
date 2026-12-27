@@ -28,7 +28,7 @@ export const PAGE_URL = `${SITE}/camara/show/id/`;
 /** Where every picture lives. */
 const PICTURES = `${SITE}/camara/ftp/`;
 /** Where a camera's feed_url sends the browser: the current picture. */
-export const FRAME_ROUTE = '/api/cctv/chile';
+export const FRAME_ROUTE = '/tigranpanelwebcam/api/cctv/chile';
 
 const REFRESH_MS = 2 * 60 * 60_000;
 /** A camera posts every ten minutes; three hours without a picture means it has stopped. */

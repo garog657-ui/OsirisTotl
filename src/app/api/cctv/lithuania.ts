@@ -132,7 +132,7 @@ export function parseLithuania(
       // Referer. Built from the id rather than echoed from upstream, since the
       // URL reaches the client and the `?id=` must survive intact
       // (normalizeFeedUrl would strip it, breaking every frame).
-      feed_url: `/api/cctv/proxy?url=${encodeURIComponent(`${IMAGE_BASE}?id=${id}`)}`,
+      feed_url: `/tigranpanelwebcam/api/cctv/proxy?url=${encodeURIComponent(`${IMAGE_BASE}?id=${id}`)}`,
       stream_type: 'jpg',
       external_url: `${VIEW_BASE}/${encodeURIComponent(id)}`,
       source: 'Via Lietuva',

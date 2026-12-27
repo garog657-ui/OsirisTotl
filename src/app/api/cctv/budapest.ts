@@ -59,7 +59,7 @@ export function mapBudapestCamera(r: BudapestCameraRow): CctvCamera | null {
     name: r.location_description?.replace(/\s+/g, ' ').trim() || `Budapest camera ${id}`,
     city: 'Budapest',
     country: 'Hungary',
-    feed_url: `/api/cctv/budapest/picture?id=${id}`,
+    feed_url: `/tigranpanelwebcam/api/cctv/budapest/picture?id=${id}`,
     source: 'Budapest Közút',
   };
 }

@@ -36,7 +36,7 @@ export function mapTexasInventory(data: unknown, district: string): CctvCamera[]
         name: typeof row.name === 'string' && row.name.trim() ? row.name.trim() : id,
         city: TEXAS_DISTRICTS[district], country: 'US', source: 'TxDOT',
         stream_type: 'jpg',
-        feed_url: `/api/cctv/texas/snapshot?${new URLSearchParams({ district, id })}`,
+        feed_url: `/tigranpanelwebcam/api/cctv/texas/snapshot?${new URLSearchParams({ district, id })}`,
         external_url: `https://its.txdot.gov/its/District/${district}/cameras`,
       });
     }

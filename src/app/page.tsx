@@ -172,7 +172,7 @@ const newsTransform = (d: { news?: unknown[]; sources?: unknown[]; timestamp?: s
 
 /* Mexico's SSN earthquakes go to the map only, under their own key: alerts,
    panels and the AI keep reading the USGS feed in `earthquakes`. */
-const SSN_QUAKES_URL = '/api/earthquakes/mexico';
+const SSN_QUAKES_URL = '/tigranpanelwebcam/api/earthquakes/mexico';
 const ssnTransform = (d: { earthquakes?: unknown }) => ({
   ssn_quakes: Array.isArray(d.earthquakes) ? d.earthquakes : [],
 });
@@ -789,7 +789,7 @@ export default function Dashboard() {
 
     // Probe which credential-gated feeds this deployment has configured, so the
     // layer panel can hide toggles that could never return data.
-    fetch('/api/cloudflare-radar?probe=1')
+    fetch('/tigranpanelwebcam/api/cloudflare-radar?probe=1')
       .then(r => (r.ok ? r.json() : null))
       .then(p => { if (p) setCapabilities(c => ({ ...c, cloudflare: !!p.configured })); })
       .catch(() => { /* leave the layer hidden */ });
@@ -813,7 +813,7 @@ export default function Dashboard() {
       setHomeLocation({ lat: city.lat, lng: city.lng });
     };
     const geoGiveUp = setTimeout(landSomewhere, 6000);
-    fetch('/api/geo', { signal: geoController.signal })
+    fetch('/tigranpanelwebcam/api/geo', { signal: geoController.signal })
       .then(r => r.json())
       .then(geo => {
         if (located || geoController.signal.aborted) return;
@@ -871,7 +871,7 @@ export default function Dashboard() {
 
   // Global Stats Fetch
   useEffect(() => {
-    fetch('/api/stats')
+    fetch('/tigranpanelwebcam/api/stats')
       .then(res => res.json())
       .then(d => {
         if (d.stats) setGlobalStats(d.stats);
@@ -955,7 +955,7 @@ export default function Dashboard() {
   const handleRightClick = useCallback(async (coords: { lat: number; lng: number }) => {
     setDossierLoading(true); setRegionDossier(null);
     try {
-      const res = await fetch(`/api/region-dossier?lat=${coords.lat}&lng=${coords.lng}`);
+      const res = await fetch(`/tigranpanelwebcam/api/region-dossier?lat=${coords.lat}&lng=${coords.lng}`);
       if (res.ok) setRegionDossier(await res.json());
     } catch (e) { console.warn('[TIGRAN PANEL] Suppressed error:', e instanceof Error ? e.message : e); } finally { setDossierLoading(false); }
   }, []);
@@ -1085,18 +1085,18 @@ export default function Dashboard() {
     const eqUrl = 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson';
     const eqTransform = (data: any) => ({ earthquakes: (data.features || []).map((f: any) => ({ id: f.id, lat: f.geometry?.coordinates?.[1] || 0, lng: f.geometry?.coordinates?.[0] || 0, depth: f.geometry?.coordinates?.[2] || 0, magnitude: f.properties?.mag, place: f.properties?.place, time: f.properties?.time, url: f.properties?.url, tsunami: f.properties?.tsunami, type: f.properties?.type, felt: f.properties?.felt, alert: f.properties?.alert, detail: f.properties?.detail, mmi: f.properties?.mmi, cdi: f.properties?.cdi, magType: f.properties?.magType, status: f.properties?.status })) });
     fetchEndpoint(eqUrl, eqTransform);
-    fetchEndpoint('/api/news', newsTransform);
+    fetchEndpoint('/tigranpanelwebcam/api/news', newsTransform);
     /* Official warnings — NOAA/NWS, GDACS, NASA EONET. A core feed rather than
        a layer fetch: Live Alerts lists them whether or not the weather layer
        is on, and this is the one thing in the panel a reader may have to act on. */
-    fetchEndpoint('/api/weather', d => ({ weather_events: d.events }));
+    fetchEndpoint('/tigranpanelwebcam/api/weather', d => ({ weather_events: d.events }));
     layerFetchedRef.current.add('weather');
     /* A cold start can time out every upstream quote and return an all-empty
        feed. Waiting a full poll interval to find out leaves the panel blank for
        15 minutes, so retry a few times up-front until instruments actually land. */
     const marketRetries: ReturnType<typeof setTimeout>[] = [];
     const loadMarkets = async (attempt = 0) => {
-      await fetchEndpoint('/api/markets', d => ({ markets: d }));
+      await fetchEndpoint('/tigranpanelwebcam/api/markets', d => ({ markets: d }));
       if ((dataRef.current.markets?.count || 0) === 0 && attempt < 3) {
         marketRetries.push(setTimeout(() => loadMarkets(attempt + 1), 15000));
       }
@@ -1106,7 +1106,7 @@ export default function Dashboard() {
     // Priority 2: Space Weather (needed for MarketsPanel)
     const spaceTimer = setTimeout(async () => {
       try {
-        const r = await fetch('/api/space-weather');
+        const r = await fetch('/tigranpanelwebcam/api/space-weather');
         if (r.ok) setSpaceWeather(await r.json());
       } catch (e) { console.warn('[TIGRAN PANEL] Suppressed error:', e instanceof Error ? e.message : e); }
     }, 5000);
@@ -1115,10 +1115,10 @@ export default function Dashboard() {
     const intervals = [
       setInterval(() => fetchEndpoint(eqUrl, eqTransform, undefined, { skipWhenHidden: true }), 900000),  // 15 min (was 5)
       // 5 min: the route caches each channel for 3, so Telegram sees at most one read per channel per window however many tabs poll.
-      setInterval(() => fetchEndpoint('/api/news', newsTransform, undefined, { skipWhenHidden: true }), 300000),
+      setInterval(() => fetchEndpoint('/tigranpanelwebcam/api/news', newsTransform, undefined, { skipWhenHidden: true }), 300000),
       // 5 min: a warning that has just been issued is the point of the panel.
-      setInterval(() => fetchEndpoint('/api/weather', d => ({ weather_events: d.events }), undefined, { skipWhenHidden: true }), 300000),
-      setInterval(() => fetchEndpoint('/api/markets', d => ({ markets: d }), undefined, { skipWhenHidden: true }), 900000), // 15 min (was 5)
+      setInterval(() => fetchEndpoint('/tigranpanelwebcam/api/weather', d => ({ weather_events: d.events }), undefined, { skipWhenHidden: true }), 300000),
+      setInterval(() => fetchEndpoint('/tigranpanelwebcam/api/markets', d => ({ markets: d }), undefined, { skipWhenHidden: true }), 900000), // 15 min (was 5)
     ];
     return () => {
       clearTimeout(marketTimer);
@@ -1147,7 +1147,7 @@ export default function Dashboard() {
     // Flights
     if (activeLayers.flights || activeLayers.military || activeLayers.jets || activeLayers.private) {
       if (!layerFetchedRef.current.has('flights')) {
-        fetchEndpoint('/api/flights');
+        fetchEndpoint('/tigranpanelwebcam/api/flights');
         layerFetchedRef.current.add('flights');
       }
     }
@@ -1160,7 +1160,7 @@ export default function Dashboard() {
          the layer on again tries afresh. */
       layerFetchedRef.current.add('satellites');
       const loadSatellites = (attempt: number) => {
-        fetchEndpoint('/api/satellites', undefined, { signal: AbortSignal.timeout(60_000) })
+        fetchEndpoint('/tigranpanelwebcam/api/satellites', undefined, { signal: AbortSignal.timeout(60_000) })
           .then(ok => {
             if (ok) return;
             if (attempt < 3) setTimeout(() => loadSatellites(attempt + 1), attempt * 15_000);
@@ -1171,42 +1171,42 @@ export default function Dashboard() {
     }
     // Fires
     if (activeLayers.fires && !layerFetchedRef.current.has('fires')) {
-      fetchEndpoint('/api/fires');
+      fetchEndpoint('/tigranpanelwebcam/api/fires');
       layerFetchedRef.current.add('fires');
     }
     // Maritime
     if (activeLayers.maritime && !layerFetchedRef.current.has('maritime')) {
-      fetchEndpoint('/api/maritime', d => ({ maritime_ports: d.ports, maritime_chokepoints: d.chokepoints, maritime_ships: d.ships }));
+      fetchEndpoint('/tigranpanelwebcam/api/maritime', d => ({ maritime_ports: d.ports, maritime_chokepoints: d.chokepoints, maritime_ships: d.ships }));
       layerFetchedRef.current.add('maritime');
     }
     // Balloons
     if (activeLayers.balloons && !layerFetchedRef.current.has('balloons')) {
-      fetchEndpoint('/api/balloons', d => ({ balloons: d.balloons }));
+      fetchEndpoint('/tigranpanelwebcam/api/balloons', d => ({ balloons: d.balloons }));
       layerFetchedRef.current.add('balloons');
     }
     // Radiation
     if (activeLayers.radiation && !layerFetchedRef.current.has('radiation')) {
-      fetchEndpoint('/api/radiation', d => ({ radiation: d.stations }));
+      fetchEndpoint('/tigranpanelwebcam/api/radiation', d => ({ radiation: d.stations }));
       layerFetchedRef.current.add('radiation');
     }
     // Live News
     if (activeLayers.live_news && !layerFetchedRef.current.has('live_news')) {
-      fetchEndpoint('/api/live-news', d => ({ live_feeds: d.feeds }));
+      fetchEndpoint('/tigranpanelwebcam/api/live-news', d => ({ live_feeds: d.feeds }));
       layerFetchedRef.current.add('live_news');
     }
     // Weather
     if (activeLayers.weather && !layerFetchedRef.current.has('weather')) {
-      fetchEndpoint('/api/weather', d => ({ weather_events: d.events }));
+      fetchEndpoint('/tigranpanelwebcam/api/weather', d => ({ weather_events: d.events }));
       layerFetchedRef.current.add('weather');
     }
     // Infrastructure
     if (activeLayers.infrastructure && !layerFetchedRef.current.has('infrastructure')) {
-      fetchEndpoint('/api/infrastructure', d => ({ infrastructure: d.infrastructure }));
+      fetchEndpoint('/tigranpanelwebcam/api/infrastructure', d => ({ infrastructure: d.infrastructure }));
       layerFetchedRef.current.add('infrastructure');
     }
     // Global Incidents (GDELT)
     if (activeLayers.global_incidents && !layerFetchedRef.current.has('gdelt')) {
-      fetchEndpoint('/api/gdelt', d => ({ gdelt: d.events }));
+      fetchEndpoint('/tigranpanelwebcam/api/gdelt', d => ({ gdelt: d.events }));
       layerFetchedRef.current.add('gdelt');
     }
 
@@ -1215,7 +1215,7 @@ export default function Dashboard() {
       (async () => {
         try {
           const ts = Date.now();
-      const res = await fetch(`/data/submarine-cables.json?v=${ts}`);
+      const res = await fetch(`/tigranpanelwebcam/data/submarine-cables.json?v=${ts}`);
           if (res.ok) {
              const cablesData = await res.json();
              dataRef.current = { ...dataRef.current, submarine_cables: cablesData.features };
@@ -1231,7 +1231,7 @@ export default function Dashboard() {
 
     // Botnet C2 infrastructure (abuse.ch Feodo Tracker blocklist)
     if ((activeLayers as any).cyber_attacks && !layerFetchedRef.current.has('cyber_attacks')) {
-      fetchEndpoint('/api/cyber-attacks', d => ({ cyber_attacks: d.indicators }));
+      fetchEndpoint('/tigranpanelwebcam/api/cyber-attacks', d => ({ cyber_attacks: d.indicators }));
       layerFetchedRef.current.add('cyber_attacks');
     }
 
@@ -1248,12 +1248,12 @@ export default function Dashboard() {
 
     // GDELT 2.0 geocoded events
     if ((activeLayers as any).gdelt_events) {
-      loadLayerOnce('gdelt_events', '/api/gdelt-events?limit=600', d => ({ gdelt_events: d.events }));
+      loadLayerOnce('gdelt_events', '/tigranpanelwebcam/api/gdelt-events?limit=600', d => ({ gdelt_events: d.events }));
     }
 
     // Cloudflare Radar — one request backs both layers
     if ((activeLayers as any).cf_outages || (activeLayers as any).cf_attacks) {
-      loadLayerOnce('cloudflare_radar', '/api/cloudflare-radar', d => ({
+      loadLayerOnce('cloudflare_radar', '/tigranpanelwebcam/api/cloudflare-radar', d => ({
         cf_outages: d.outages ?? [],
         cf_attack_origins: d.attack_origins ?? [],
       }));
@@ -1270,17 +1270,17 @@ export default function Dashboard() {
     const intervals: ReturnType<typeof setInterval>[] = [];
     const stopFns: (() => void)[] = [];
     if (activeLayers.flights || activeLayers.military || activeLayers.jets || activeLayers.private) {
-      intervals.push(setInterval(() => fetchEndpoint('/api/flights'), 300000)); // 5 min (was 2 min)
+      intervals.push(setInterval(() => fetchEndpoint('/tigranpanelwebcam/api/flights'), 300000)); // 5 min (was 2 min)
     }
 
     if (activeLayers.earthquakes) {
       intervals.push(setInterval(() => fetchEndpoint(SSN_QUAKES_URL, ssnTransform, undefined, { skipWhenHidden: true }), 900000)); // 15m, as the USGS feed
     }
     if (activeLayers.balloons) {
-      intervals.push(setInterval(() => fetchEndpoint('/api/balloons', d => ({ balloons: d.balloons })), 300000)); // 5m
+      intervals.push(setInterval(() => fetchEndpoint('/tigranpanelwebcam/api/balloons', d => ({ balloons: d.balloons })), 300000)); // 5m
     }
     if (activeLayers.radiation) {
-      intervals.push(setInterval(() => fetchEndpoint('/api/radiation', d => ({ radiation: d.stations })), 300000)); // 5m
+      intervals.push(setInterval(() => fetchEndpoint('/tigranpanelwebcam/api/radiation', d => ({ radiation: d.stations })), 300000)); // 5m
     }
     if (activeLayers.maritime) {
       /* Ten seconds is the cadence a moving vessel needs. The other two thirds
@@ -1296,7 +1296,7 @@ export default function Dashboard() {
       const vesselGapMs = () => ((dataRef.current.maritime_ships?.length ?? 0) > 0 ? 10_000 : 300_000);
       const pollMaritime = () => {
         if (stopped) return;
-        fetchEndpoint('/api/maritime', d => ({ maritime_ports: d.ports, maritime_chokepoints: d.chokepoints, maritime_ships: d.ships }));
+        fetchEndpoint('/tigranpanelwebcam/api/maritime', d => ({ maritime_ports: d.ports, maritime_chokepoints: d.chokepoints, maritime_ships: d.ships }));
         vesselTimer = setTimeout(pollMaritime, vesselGapMs());
       };
       vesselTimer = setTimeout(pollMaritime, vesselGapMs());
@@ -1305,7 +1305,7 @@ export default function Dashboard() {
     if ((activeLayers as any).cyber_attacks) {
       intervals.push(setInterval(() => {
         layerFetchedRef.current.delete('cyber_attacks');
-        fetchEndpoint('/api/cyber-attacks', d => ({ cyber_attacks: d.indicators }));
+        fetchEndpoint('/tigranpanelwebcam/api/cyber-attacks', d => ({ cyber_attacks: d.indicators }));
         layerFetchedRef.current.add('cyber_attacks');
       }, 300000)); // 5m — a blocklist turns over in hours, not seconds
     }
@@ -1321,7 +1321,7 @@ export default function Dashboard() {
   useEffect(() => {
     if (!activeLayers.malware) return;
 
-    const source = new EventSource('/api/malware/stream');
+    const source = new EventSource('/tigranpanelwebcam/api/malware/stream');
     // Keyed by address: a host re-reported with a new payload updates its node
     // rather than stacking a second dot on the same coordinates.
     const byIp = new Map<string, LiveDetection>();
@@ -1753,7 +1753,7 @@ export default function Dashboard() {
                 const avoid = plan.avoid.length ? `&avoid=${plan.avoid.join(',')}` : '';
                 try {
                   const res = await fetch(
-                    `/api/directions?from=${fromPt.lat},${fromPt.lng}&to=${dest[1]},${dest[0]}&mode=${encodeURIComponent(route.mode)}${via}${avoid}`,
+                    `/tigranpanelwebcam/api/directions?from=${fromPt.lat},${fromPt.lng}&to=${dest[1]},${dest[0]}&mode=${encodeURIComponent(route.mode)}${via}${avoid}`,
                   );
                   const data = await res.json();
                   if (res.ok && !data.error) {
@@ -2001,7 +2001,7 @@ export default function Dashboard() {
           <AnimatePresence>
             {showAlerts && (
               <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }} className="absolute right-12 top-1/2 -translate-y-1/2 w-80">
-                <LiveAlerts data={data} onLocate={(lat, lng, options) => setFlyToLocation({ lat, lng, zoom: options?.zoom, alertId: options?.alertId, ts: Date.now() })} pinsOn={activeLayers.alert_pins} onTogglePins={on => setActiveLayers(prev => ({ ...prev, alert_pins: on }))} onPinnedChange={setPinnedAlertIds} onWatchFeed={(url, name) => { setLiveFeedUrl(url); setLiveFeedName(name); }} onRefresh={() => fetchEndpoint('/api/news', newsTransform)} />
+                <LiveAlerts data={data} onLocate={(lat, lng, options) => setFlyToLocation({ lat, lng, zoom: options?.zoom, alertId: options?.alertId, ts: Date.now() })} pinsOn={activeLayers.alert_pins} onTogglePins={on => setActiveLayers(prev => ({ ...prev, alert_pins: on }))} onPinnedChange={setPinnedAlertIds} onWatchFeed={(url, name) => { setLiveFeedUrl(url); setLiveFeedName(name); }} onRefresh={() => fetchEndpoint('/tigranpanelwebcam/api/news', newsTransform)} />
               </motion.div>
             )}
           </AnimatePresence>

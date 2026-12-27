@@ -24,8 +24,8 @@ import { GET } from '@/app/api/cctv/frame/route';
 const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4]);
 const CAMERAS = [
   { id: 'madrid-a2', name: 'A-2 km 3.29', city: 'Madrid', country: 'Spain', source: 'DGT', lat: 40.44, lng: -3.67, feed_url: 'https://etraffic.dgt.es/camarasEtraffic/2.jpg', external_url: 'https://etraffic.dgt.es/' },
-  { id: 'madrid-sky', name: 'Puerta del Sol', city: 'Madrid', country: 'Spain', source: 'SkylineWebcams', lat: 40.4168, lng: -3.7038, feed_url: '/api/cctv/proxy?url=https%3A%2F%2Fcdn.skylinewebcams.com%2Flive5.jpg' },
-  { id: 'tw-1', name: 'T1', city: 'Taipei', country: 'Taiwan', source: 'THB', lat: 25.03, lng: 121.56, feed_url: '/api/cctv/proxy?url=https%3A%2F%2Fcctv-ss03.thb.gov.tw%3A443%2FT1%2Fsnapshot' },
+  { id: 'madrid-sky', name: 'Puerta del Sol', city: 'Madrid', country: 'Spain', source: 'SkylineWebcams', lat: 40.4168, lng: -3.7038, feed_url: '/tigranpanelwebcam/api/cctv/proxy?url=https%3A%2F%2Fcdn.skylinewebcams.com%2Flive5.jpg' },
+  { id: 'tw-1', name: 'T1', city: 'Taipei', country: 'Taiwan', source: 'THB', lat: 25.03, lng: 121.56, feed_url: '/tigranpanelwebcam/api/cctv/proxy?url=https%3A%2F%2Fcctv-ss03.thb.gov.tw%3A443%2FT1%2Fsnapshot' },
   { id: 'burgas', name: 'Burgas', city: 'Burgas', country: 'Bulgaria', source: 'x', lat: 42.5, lng: 27.47, stream_type: 'hls', stream_url: 'https://pics.smartburgas.eu/m3u8/a.m3u8' },
   { id: 'bad', name: 'no coords', lat: 'x', lng: 1 },
 ];
@@ -46,7 +46,7 @@ describe('the catalogue', () => {
     expect(stillOf(CAMERAS[1])).toBe('https://cdn.skylinewebcams.com/live5.jpg');
     expect(stillOf(CAMERAS[3])).toBeNull();
     expect(stillOf({ feed_url: 'javascript:alert(1)' })).toBeNull();
-    expect(stillOf({ feed_url: '/api/cctv/proxy?url=file%3A%2F%2F%2Fetc%2Fpasswd' })).toBeNull();
+    expect(stillOf({ feed_url: '/tigranpanelwebcam/api/cctv/proxy?url=file%3A%2F%2F%2Fetc%2Fpasswd' })).toBeNull();
   });
 
   it('keeps cameras with an id and a place, and their operator page to cite', () => {

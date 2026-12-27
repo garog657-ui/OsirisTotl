@@ -108,12 +108,12 @@ async function kollaPost(path: string, body: string): Promise<unknown> {
 const COUNTY_ID = /^[a-z-]{2,40}$/;
 
 export async function fetchTrafikverketCameras(): Promise<CctvCamera[]> {
-  const counties = (await kollaPost('/api/v1/counties', '')) as { result?: { id?: unknown; name?: unknown }[] };
+  const counties = (await kollaPost('/tigranpanelwebcam/api/v1/counties', '')) as { result?: { id?: unknown; name?: unknown }[] };
   const list = (counties?.result ?? []).filter(c => typeof c?.id === 'string' && COUNTY_ID.test(c.id));
   // 21 counties; four at a time is polite to a small site and still ~3s.
   const pool = createPool(4);
   const county = (c: { id?: unknown; name?: unknown }) =>
-    kollaPost('/api/v1/cameras', `county=${encodeURIComponent(c.id as string)}`)
+    kollaPost('/tigranpanelwebcam/api/v1/cameras', `county=${encodeURIComponent(c.id as string)}`)
       .then(raw => parseKollaCameras(raw, countyLabel(c.name)));
   /* One retry: a single slow county otherwise drops its cameras from the
      catalogue until the next refresh, half an hour later. */

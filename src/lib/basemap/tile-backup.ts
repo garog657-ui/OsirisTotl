@@ -29,7 +29,7 @@ export function basemapRequestUrl(url: string, origin: string): string {
 /** The old proxy's address for CARTO's copy of a tile, or null for anything that isn't a basemap tile. */
 export function cartoBackupUrl(path: string): string | null {
   const m = TILE_PATH.exec(path);
-  return m ? `/api/proxy-tiles?url=${encodeURIComponent(`${CARTO_BACKUP_TILES}/${m[1]}/${m[2]}/${m[3]}.mvt`)}` : null;
+  return m ? `/tigranpanelwebcam/api/proxy-tiles?url=${encodeURIComponent(`${CARTO_BACKUP_TILES}/${m[1]}/${m[2]}/${m[3]}.mvt`)}` : null;
 }
 
 async function read(res: Response, url: string): Promise<GetResourceResponse<ArrayBuffer>> {

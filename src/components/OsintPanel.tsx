@@ -170,7 +170,7 @@ function OsintPanelInner({ isMobile, onSweepVisualize, onScanGeolocate }: OsintP
     });
     // Fetch in parallel
     const results = await Promise.allSettled(
-      missing.map(id => fetch(`/api/osint/cve?cve=${encodeURIComponent(id)}`).then(r => r.json()).then(data => ({ id, data })))
+      missing.map(id => fetch(`/tigranpanelwebcam/api/osint/cve?cve=${encodeURIComponent(id)}`).then(r => r.json()).then(data => ({ id, data })))
     );
     setCveCache(prev => {
       const next = { ...prev };
@@ -186,7 +186,7 @@ function OsintPanelInner({ isMobile, onSweepVisualize, onScanGeolocate }: OsintP
     const handleSelfTrack = () => {
       setLoading(true);
       setError('');
-      fetch('/api/geo')
+      fetch('/tigranpanelwebcam/api/geo')
         .then(r => {
           if (!r.ok) throw new Error(`Server returned ${r.status}`);
           return r.json();
@@ -226,7 +226,7 @@ function OsintPanelInner({ isMobile, onSweepVisualize, onScanGeolocate }: OsintP
       setSweepProgress({ current: 0, total: totalHosts });
       try {
         const t0 = Date.now();
-        const res = await fetch(`/api/osint/sweep?ip=${encodeURIComponent(query)}&cidr=${cidr}`);
+        const res = await fetch(`/tigranpanelwebcam/api/osint/sweep?ip=${encodeURIComponent(query)}&cidr=${cidr}`);
         if (!res.ok) { const e = await res.json().catch(() => ({})); throw new Error(e.error || `Sweep failed (${res.status})`); }
         const initData = await res.json();
 
@@ -291,24 +291,24 @@ function OsintPanelInner({ isMobile, onSweepVisualize, onScanGeolocate }: OsintP
     try {
       let url = '';
       switch (activeTab) {
-        case 'scanner': url = `/api/osint/portscan?target=${encodeURIComponent(query)}`; break;
+        case 'scanner': url = `/tigranpanelwebcam/api/osint/portscan?target=${encodeURIComponent(query)}`; break;
 
-        case 'dns': url = `/api/osint/dns?domain=${encodeURIComponent(query)}`; break;
-        case 'certs': url = `/api/osint/certs?domain=${encodeURIComponent(query)}`; break;
-        case 'whois': url = `/api/osint/whois?domain=${encodeURIComponent(query)}`; break;
-        case 'threats': url = `/api/osint/threats?query=${encodeURIComponent(query)}`; break;
-        case 'bgp': url = `/api/osint/bgp?query=${encodeURIComponent(query)}`; break;
-        case 'mac': url = `/api/osint/mac?mac=${encodeURIComponent(query)}`; break;
-        case 'phone': url = `/api/osint/phone?number=${encodeURIComponent(query)}`; break;
+        case 'dns': url = `/tigranpanelwebcam/api/osint/dns?domain=${encodeURIComponent(query)}`; break;
+        case 'certs': url = `/tigranpanelwebcam/api/osint/certs?domain=${encodeURIComponent(query)}`; break;
+        case 'whois': url = `/tigranpanelwebcam/api/osint/whois?domain=${encodeURIComponent(query)}`; break;
+        case 'threats': url = `/tigranpanelwebcam/api/osint/threats?query=${encodeURIComponent(query)}`; break;
+        case 'bgp': url = `/tigranpanelwebcam/api/osint/bgp?query=${encodeURIComponent(query)}`; break;
+        case 'mac': url = `/tigranpanelwebcam/api/osint/mac?mac=${encodeURIComponent(query)}`; break;
+        case 'phone': url = `/tigranpanelwebcam/api/osint/phone?number=${encodeURIComponent(query)}`; break;
         case 'leaks': url = `https://api.xposedornot.com/v1/breach-analytics?email=${encodeURIComponent(query)}`; break;
-        case 'crypto': url = `/api/osint/crypto?address=${encodeURIComponent(query)}`; break;
-        case 'username': url = `/api/osint/username?username=${encodeURIComponent(query)}`; break;
-        case 'github': url = `/api/osint/github?user=${encodeURIComponent(query)}`; break;
-        case 'vuln': url = `/api/scanner?target=${encodeURIComponent(query)}&type=vuln`; break;
-        case 'headers': url = `/api/scanner?target=${encodeURIComponent(query)}&type=headers`; break;
-        case 'ssl': url = `/api/scanner?target=${encodeURIComponent(query)}&type=ssl`; break;
-        case 'subdomains': url = `/api/scanner?target=${encodeURIComponent(query)}&type=subdomains`; break;
-        case 'tech': url = `/api/scanner?target=${encodeURIComponent(query)}&type=tech`; break;
+        case 'crypto': url = `/tigranpanelwebcam/api/osint/crypto?address=${encodeURIComponent(query)}`; break;
+        case 'username': url = `/tigranpanelwebcam/api/osint/username?username=${encodeURIComponent(query)}`; break;
+        case 'github': url = `/tigranpanelwebcam/api/osint/github?user=${encodeURIComponent(query)}`; break;
+        case 'vuln': url = `/tigranpanelwebcam/api/scanner?target=${encodeURIComponent(query)}&type=vuln`; break;
+        case 'headers': url = `/tigranpanelwebcam/api/scanner?target=${encodeURIComponent(query)}&type=headers`; break;
+        case 'ssl': url = `/tigranpanelwebcam/api/scanner?target=${encodeURIComponent(query)}&type=ssl`; break;
+        case 'subdomains': url = `/tigranpanelwebcam/api/scanner?target=${encodeURIComponent(query)}&type=subdomains`; break;
+        case 'tech': url = `/tigranpanelwebcam/api/scanner?target=${encodeURIComponent(query)}&type=tech`; break;
         case 'shodan': url = `https://internetdb.shodan.io/${encodeURIComponent(query)}`; break;
       }
       const res = await fetch(url, activeTab === 'shodan' ? { cache: 'no-store' } : undefined);
@@ -357,7 +357,7 @@ function OsintPanelInner({ isMobile, onSweepVisualize, onScanGeolocate }: OsintP
           }
         } else if (activeTab !== 'sweep' && activeTab !== 'vuln' && activeTab !== 'crypto' && activeTab !== 'username' && activeTab !== 'mac' && activeTab !== 'bgp' && activeTab !== 'github' && activeTab !== 'leaks' && activeTab !== 'phone') {
           // PORT SCAN resolves a hostname to its address; geolocate that.
-          fetch(`/api/osint/ip?ip=${encodeURIComponent(activeTab === 'scanner' && data.ip ? data.ip : query)}`)
+          fetch(`/tigranpanelwebcam/api/osint/ip?ip=${encodeURIComponent(activeTab === 'scanner' && data.ip ? data.ip : query)}`)
             .then(r => r.json())
             .then(locData => {
               if (locData && locData.geo && locData.geo.lat && locData.geo.lon && onScanGeolocate) {

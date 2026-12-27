@@ -100,7 +100,7 @@ describe('Japanese national road cameras', () => {
       name: 'E7秋田自動車道 蟹沢大橋',
       city: '北秋田市',
       country: 'Japan',
-      feed_url: '/api/cctv/japan-roads?id=82C05612',
+      feed_url: '/tigranpanelwebcam/api/cctv/japan-roads?id=82C05612',
       source: 'MLIT road-info',
     });
     // The detector reads stills, so it must accept the looked-up feed.

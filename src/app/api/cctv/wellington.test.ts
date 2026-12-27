@@ -47,7 +47,7 @@ describe('Wellington Harbour cameras', () => {
     expect(cams.map(c => c.id)).toEqual(['wellington-c2', 'wellington-c4']);
     expect(cams[0]).toEqual({
       id: 'wellington-c2', lat: -41.329796, lng: 174.829031, name: 'Beacon Hill, looking northeast', city: 'Wellington',
-      country: 'New Zealand', feed_url: '/api/cctv/wellington?id=c2', external_url: PAGE_URL, source: 'Greater Wellington Regional Council',
+      country: 'New Zealand', feed_url: '/tigranpanelwebcam/api/cctv/wellington?id=c2', external_url: PAGE_URL, source: 'Greater Wellington Regional Council',
     });
   });
 

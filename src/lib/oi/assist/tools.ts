@@ -501,7 +501,7 @@ export async function runCall(call: Call, site: Site, signal?: AbortSignal): Pro
       // self_track: the reader's own public-IP location, via /api/geo.
       if (id === 'self_track') {
         let geo: Record<string, unknown>;
-        try { geo = await fetch('/api/geo', { signal }).then(r => r.json()); }
+        try { geo = await fetch('/tigranpanelwebcam/api/geo', { signal }).then(r => r.json()); }
         catch { return fail('recon', 'Could not reach the geolocation service'); }
         const lat = numIn(geo.lat, -90, 90), lng = numIn(geo.lon ?? geo.lng, -180, 180);
         if (geo.status !== 'success' || lat === null || lng === null) return fail('recon', 'Could not locate your connection');
@@ -528,7 +528,7 @@ export async function runCall(call: Call, site: Site, signal?: AbortSignal): Pro
       let at: Point | null = point({ lat: json.lat, lng: json.lng ?? json.lon });
       if (!at && RECON_GEOLOCATABLE.includes(id)) {
         try {
-          const g = await fetch(`/api/osint/ip?ip=${encodeURIComponent(target)}`, { signal }).then(r => r.json());
+          const g = await fetch(`/tigranpanelwebcam/api/osint/ip?ip=${encodeURIComponent(target)}`, { signal }).then(r => r.json());
           const geo = g && typeof g === 'object' ? ((g as Record<string, unknown>).geo as Record<string, unknown> | undefined) : undefined;
           if (geo) at = point({ lat: geo.lat, lng: geo.lon ?? geo.lng });
         } catch { /* best effort; a lookup is still useful without a pin */ }

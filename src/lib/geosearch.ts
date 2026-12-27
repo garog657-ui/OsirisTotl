@@ -26,7 +26,7 @@
  */
 import { fold, loadPlaces, nearestTown, placeLabel, searchIndex, type Place } from './places';
 
-const GEOCODER = '/api/geosearch';
+const GEOCODER = '/tigranpanelwebcam/api/geosearch';
 const WIKIPEDIA = 'https://en.wikipedia.org/w/api.php';
 const WIKIDATA = 'https://www.wikidata.org/w/api.php';
 

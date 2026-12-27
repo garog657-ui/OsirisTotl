@@ -30,7 +30,7 @@ export interface Ephemeris {
  */
 export function orbitUrl(noradId: string, nowMs = Date.now()): string {
   const minute = Math.floor(nowMs / 60_000) * 60_000;
-  return `/api/satellites/orbit?id=${encodeURIComponent(noradId)}&t=${minute}`;
+  return `/tigranpanelwebcam/api/satellites/orbit?id=${encodeURIComponent(noradId)}&t=${minute}`;
 }
 
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);

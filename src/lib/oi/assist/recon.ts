@@ -45,21 +45,21 @@ export const RECON_GEOLOCATABLE: ReconTool[] = ['shodan', 'dns', 'whois', 'certs
 export function reconRequest(tool: ReconTool, target: string): { url: string; external?: boolean } | null {
   const t = encodeURIComponent(target);
   switch (tool) {
-    case 'dns': return { url: `/api/osint/dns?domain=${t}` };
-    case 'whois': return { url: `/api/osint/whois?domain=${t}` };
-    case 'certs': return { url: `/api/osint/certs?domain=${t}` };
-    case 'bgp': return { url: `/api/osint/bgp?query=${t}` };
-    case 'mac': return { url: `/api/osint/mac?mac=${t}` };
-    case 'phone': return { url: `/api/osint/phone?number=${t}` };
-    case 'crypto': return { url: `/api/osint/crypto?address=${t}` };
-    case 'username': return { url: `/api/osint/username?username=${t}` };
-    case 'github': return { url: `/api/osint/github?user=${t}` };
-    case 'threats': return { url: `/api/osint/threats?query=${t}` };
+    case 'dns': return { url: `/tigranpanelwebcam/api/osint/dns?domain=${t}` };
+    case 'whois': return { url: `/tigranpanelwebcam/api/osint/whois?domain=${t}` };
+    case 'certs': return { url: `/tigranpanelwebcam/api/osint/certs?domain=${t}` };
+    case 'bgp': return { url: `/tigranpanelwebcam/api/osint/bgp?query=${t}` };
+    case 'mac': return { url: `/tigranpanelwebcam/api/osint/mac?mac=${t}` };
+    case 'phone': return { url: `/tigranpanelwebcam/api/osint/phone?number=${t}` };
+    case 'crypto': return { url: `/tigranpanelwebcam/api/osint/crypto?address=${t}` };
+    case 'username': return { url: `/tigranpanelwebcam/api/osint/username?username=${t}` };
+    case 'github': return { url: `/tigranpanelwebcam/api/osint/github?user=${t}` };
+    case 'threats': return { url: `/tigranpanelwebcam/api/osint/threats?query=${t}` };
     // Keyless Shodan InternetDB record, proxied by our route (open ports, CVEs, tags).
-    case 'shodan': return { url: `/api/osint/shodan?ip=${t}` };
+    case 'shodan': return { url: `/tigranpanelwebcam/api/osint/shodan?ip=${t}` };
     // These need the scanner backend (SCANNER_KEY); they fail gracefully when it is off.
     case 'vuln': case 'ssl': case 'subdomains': case 'headers': case 'tech':
-      return { url: `/api/scanner?target=${t}&type=${tool}` };
+      return { url: `/tigranpanelwebcam/api/scanner?target=${t}&type=${tool}` };
     case 'leaks': return { url: `https://api.xposedornot.com/v1/breach-analytics?email=${t}`, external: true };
     case 'self_track': return null;
   }

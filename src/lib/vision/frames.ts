@@ -56,7 +56,7 @@ export function stillOf(raw: Record<string, unknown>): string | null {
   // An MP4 camera's feed_url, where it has one, is a still of the clip's moment (TfL).
   if ((type !== 'jpg' && type !== 'mp4') || !feed) return null;
   if (LOOKED_UP.some(([prefix]) => feed.startsWith(prefix))) return feed;
-  if (feed.startsWith('/api/cctv/proxy?')) {
+  if (feed.startsWith('/tigranpanelwebcam/api/cctv/proxy?')) {
     const inner = new URLSearchParams(feed.slice(feed.indexOf('?') + 1)).get('url') ?? '';
     return httpUrl(inner) ?? null;
   }

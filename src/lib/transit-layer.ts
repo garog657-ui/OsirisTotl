@@ -310,7 +310,7 @@ export function attachTransit(map: MlMap, opts: TransitLayerOptions): () => void
   // ── Polling ──
   const loadCoverage = async () => {
     try {
-      const res = await fetch('/api/transit?coverage=1');
+      const res = await fetch('/tigranpanelwebcam/api/transit?coverage=1');
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const { feeds: list } = await res.json();
       if (disposed) return;
@@ -335,7 +335,7 @@ export function attachTransit(map: MlMap, opts: TransitLayerOptions): () => void
     inflight = ctrl;
     if (!pb.tracks.size) report('loading', 'Loading vehicles…');
     try {
-      const res = await fetch(`/api/transit?bbox=${w.toFixed(4)},${s.toFixed(4)},${e.toFixed(4)},${n.toFixed(4)}`, { signal: ctrl.signal });
+      const res = await fetch(`/tigranpanelwebcam/api/transit?bbox=${w.toFixed(4)},${s.toFixed(4)},${e.toFixed(4)},${n.toFixed(4)}`, { signal: ctrl.signal });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       if (disposed || ctrl.signal.aborted) return;

@@ -16,7 +16,7 @@ export interface ApiParam {
 }
 
 export interface ApiEndpoint {
-  /** Path relative to the deployment origin, e.g. `/api/flights` */
+  /** Path relative to the deployment origin, e.g. `/tigranpanelwebcam/api/flights` */
   path: string;
   method: HttpMethod | HttpMethod[];
   summary: string;
@@ -65,14 +65,14 @@ export const API_GROUPS: ApiGroup[] = [
     blurb: 'Liveness and aggregate counters. Safe to poll from monitoring.',
     endpoints: [
       {
-        path: '/api/health',
+        path: '/tigranpanelwebcam/api/health',
         method: 'GET',
         summary: 'Liveness probe. Never touches an upstream feed, so it stays fast under load.',
         returns: ['status', 'platform', 'version', 'uptime', 'timestamp', 'endpoints'],
         notes: '`status` is the literal string `operational`. `uptime` is process uptime in seconds.',
       },
       {
-        path: '/api/stats',
+        path: '/tigranpanelwebcam/api/stats',
         method: 'GET',
         summary:
           'Fans out to the heavy feeds in parallel and returns only the counts — roughly 100 bytes instead of 10 MB of GeoJSON.',
@@ -88,7 +88,7 @@ export const API_GROUPS: ApiGroup[] = [
     blurb: 'Aircraft, orbital objects, and heliophysics.',
     endpoints: [
       {
-        path: '/api/flights',
+        path: '/tigranpanelwebcam/api/flights',
         method: 'GET',
         summary: 'Live ADS-B aircraft, bucketed by class.',
         returns: ['commercial_flights', 'private_flights', 'private_jets', 'military_flights', 'source'],
@@ -96,14 +96,14 @@ export const API_GROUPS: ApiGroup[] = [
           'Keyless via adsb.lol. Each bucket is an array; sum them for a total. `OPENSKY_CLIENT_ID` / `OPENSKY_CLIENT_SECRET` are reserved for higher rate limits and are not required.',
       },
       {
-        path: '/api/satellites',
+        path: '/tigranpanelwebcam/api/satellites',
         method: 'GET',
         summary: 'Tracked orbital objects with TLE-derived positions.',
         returns: ['satellites', 'total', 'category_counts', 'raw_count', 'timestamp'],
         notes: 'Sourced from celestrak.org. `category_counts` breaks the set down by mission type.',
       },
       {
-        path: '/api/space-weather',
+        path: '/tigranpanelwebcam/api/space-weather',
         method: 'GET',
         summary: 'Geomagnetic conditions and solar flare activity from NOAA SWPC.',
         returns: [
@@ -127,14 +127,14 @@ export const API_GROUPS: ApiGroup[] = [
     blurb: 'Seismic, fire, atmospheric, and orbital-imagery feeds.',
     endpoints: [
       {
-        path: '/api/earthquakes',
+        path: '/tigranpanelwebcam/api/earthquakes',
         method: 'GET',
         summary: 'Recent seismic events from the USGS feed.',
         returns: ['earthquakes', 'total', 'timestamp'],
         notes: 'M2.5+ over the trailing day. Each event carries `magnitude`, `place`, `depth`, `time`, `tsunami`, `alert`.',
       },
       {
-        path: '/api/fires',
+        path: '/tigranpanelwebcam/api/fires',
         method: 'GET',
         summary: 'Active wildfire hotspots from NASA FIRMS.',
         returns: ['fires', 'total', 'source', 'timestamp'],
@@ -142,25 +142,25 @@ export const API_GROUPS: ApiGroup[] = [
         notes: 'Uses the keyless FIRMS CSV by default; the key only matters if you switch to the per-area API.',
       },
       {
-        path: '/api/weather',
+        path: '/tigranpanelwebcam/api/weather',
         method: 'GET',
         summary: 'Severe weather and natural events from NASA EONET.',
         returns: ['events', 'total', 'timestamp'],
       },
       {
-        path: '/api/air-quality',
+        path: '/tigranpanelwebcam/api/air-quality',
         method: 'GET',
         summary: 'Ground station air quality readings.',
         returns: ['stations', 'total', 'timestamp'],
       },
       {
-        path: '/api/radar',
+        path: '/tigranpanelwebcam/api/radar',
         method: 'GET',
         summary: 'GPS interference and navigation outage reporting.',
         returns: ['outages', 'total', 'source', 'timestamp'],
       },
       {
-        path: '/api/sentinel',
+        path: '/tigranpanelwebcam/api/sentinel',
         method: 'GET',
         summary: 'Sentinel satellite imagery scenes covering a point.',
         params: [
@@ -179,7 +179,7 @@ export const API_GROUPS: ApiGroup[] = [
     blurb: 'Conflict zones, frontlines, event streams, and country-level risk.',
     endpoints: [
       {
-        path: '/api/conflicts',
+        path: '/tigranpanelwebcam/api/conflicts',
         method: 'GET',
         summary: 'A curated list of conflict zones, each with the recent world-news headlines that mention it.',
         returns: [
@@ -195,19 +195,19 @@ export const API_GROUPS: ApiGroup[] = [
         notes: 'Zones and their severity are kept by hand (`zoneSource: "curated"`), so `activeWarzones` counts ratings, not live events. Each zone’s `headlines` are news items that name it; they carry no coordinates. `refreshInterval` is the server’s recommended client poll interval in seconds — honour it rather than hard-coding your own.',
       },
       {
-        path: '/api/frontlines',
+        path: '/tigranpanelwebcam/api/frontlines',
         method: 'GET',
         summary: 'Frontline geometry for active theatres.',
         returns: ['frontlines', 'timestamp'],
       },
       {
-        path: '/api/gdelt',
+        path: '/tigranpanelwebcam/api/gdelt',
         method: 'GET',
         summary: 'Geocoded world events from the GDELT project.',
         returns: ['events', 'total', 'source', 'timestamp'],
       },
       {
-        path: '/api/country-risk',
+        path: '/tigranpanelwebcam/api/country-risk',
         method: 'GET',
         summary: 'Per-country risk scoring alongside market session state.',
         returns: ['countries', 'methodology', 'exchanges', 'open_exchanges', 'total_exchanges', 'timestamp'],
@@ -215,7 +215,7 @@ export const API_GROUPS: ApiGroup[] = [
           '`base_risk` is a hand-assigned editorial ordering, not a calibrated or back-tested figure — `methodology.basis` says so on every response. `quake_magnitude` is the observed USGS component, reported separately so the two are not conflated.',
       },
       {
-        path: '/api/region-dossier',
+        path: '/tigranpanelwebcam/api/region-dossier',
         method: 'GET',
         summary: 'Composite intelligence summary for a map location — the panel behind a map double right-click.',
         params: [
@@ -232,31 +232,31 @@ export const API_GROUPS: ApiGroup[] = [
     blurb: 'News aggregation, live broadcast streams, and financial instruments.',
     endpoints: [
       {
-        path: '/api/news',
+        path: '/tigranpanelwebcam/api/news',
         method: 'GET',
         summary: 'Telegram OSINT posts with the declared lean of each channel, media, cross-posts and a per-source health report. risk_score is a keyword count, not a model output, and coords are preset country anchors.',
         returns: ['news', 'total', 'sources', 'timestamp'],
       },
       {
-        path: '/api/live-news',
+        path: '/tigranpanelwebcam/api/live-news',
         method: 'GET',
         summary: '24/7 broadcast streams grouped by category.',
         returns: ['feeds', 'categories', 'total', 'timestamp'],
       },
       {
-        path: '/api/markets',
+        path: '/tigranpanelwebcam/api/markets',
         method: 'GET',
         summary: 'Defence-sector equities and commodities.',
         returns: ['stocks', 'timestamp'],
       },
       {
-        path: '/api/crypto',
+        path: '/tigranpanelwebcam/api/crypto',
         method: 'GET',
         summary: 'Spot prices for the assets shown in the status ticker.',
         returns: ['…price series'],
       },
       {
-        path: '/api/scm-suppliers',
+        path: '/tigranpanelwebcam/api/scm-suppliers',
         method: 'GET',
         summary: 'Supply-chain suppliers with criticality flags.',
         returns: ['suppliers', 'total', 'critical_count', 'degraded_signals', 'timestamp'],
@@ -270,7 +270,7 @@ export const API_GROUPS: ApiGroup[] = [
     blurb: 'Camera networks, fixed infrastructure, maritime traffic, and tile/stream proxies.',
     endpoints: [
       {
-        path: '/api/cctv',
+        path: '/tigranpanelwebcam/api/cctv',
         method: 'GET',
         summary: 'Public camera networks, optionally filtered by region or radius.',
         params: [
@@ -282,7 +282,7 @@ export const API_GROUPS: ApiGroup[] = [
         returns: ['cameras', 'regions', 'total', 'timestamp'],
       },
       {
-        path: '/api/cctv/stream-status',
+        path: '/tigranpanelwebcam/api/cctv/stream-status',
         method: 'GET',
         summary: 'Probes whether a camera stream is reachable before the player commits to it.',
         params: [{ name: 'url', required: true, desc: 'Stream URL to probe.' }],
@@ -290,7 +290,7 @@ export const API_GROUPS: ApiGroup[] = [
         notes: '`blocked` distinguishes an upstream refusing our origin from a stream that is simply offline.',
       },
       {
-        path: '/api/cctv/proxy',
+        path: '/tigranpanelwebcam/api/cctv/proxy',
         method: 'GET',
         summary: 'Same-origin proxy for camera streams that set restrictive CORS headers.',
         params: [{ name: 'url', required: true, desc: 'Upstream stream URL.' }],
@@ -298,7 +298,7 @@ export const API_GROUPS: ApiGroup[] = [
         notes: 'Allow-listed by domain. Not a general-purpose open proxy.',
       },
       {
-        path: '/api/cctv/frame',
+        path: '/tigranpanelwebcam/api/cctv/frame',
         method: 'GET',
         summary: "A still camera's current frame, for the built-in detector (AI Analyze, OI Assist, forecasts).",
         params: [{ name: 'id', required: true, desc: 'Camera id from /api/cctv.' }],
@@ -306,20 +306,20 @@ export const API_GROUPS: ApiGroup[] = [
         notes: 'Takes a camera id, never a URL: only cameras in the OSIRIS catalogue. Frames are held for 4 s; 90 requests a minute per client.',
       },
       {
-        path: '/api/infrastructure',
+        path: '/tigranpanelwebcam/api/infrastructure',
         method: 'GET',
         summary: 'Fixed strategic infrastructure — nuclear sites, plants, and facilities.',
         returns: ['infrastructure', 'total', 'timestamp'],
       },
       {
-        path: '/api/maritime',
+        path: '/tigranpanelwebcam/api/maritime',
         method: 'GET',
         summary: 'Ports, chokepoints, and vessel positions.',
         returns: ['ports', 'chokepoints', 'ships', 'total_ports', 'total_chokepoints', 'total_ships', 'timestamp'],
         env: ['AIS_API_KEY'],
       },
       {
-        path: '/api/transit',
+        path: '/tigranpanelwebcam/api/transit',
         method: 'GET',
         summary: 'Live buses, trams, metros, trains and ferries, from operators’ own GTFS-Realtime feeds. Keyless; free keys add more cities.',
         params: [
@@ -331,7 +331,7 @@ export const API_GROUPS: ApiGroup[] = [
         notes: 'Each vehicle carries its feed id `f`, `lat`, `lng`, and where known `route` (the feed’s route id), `name` (the route as riders know it, from the operator’s timetable), `mode` (bus, tram, metro, rail, ferry, cable), `label`, `trip`, bearing `b` (degrees), speed `s` (m/s), position time `t` (epoch seconds) and occupancy `occ`. Feeds are read only for the area asked about and shared between callers for 20 s (30 s for Great Britain’s nationwide file, 90 s for TransLink, whose key allows 1,000 requests a day); up to 40 feeds are read per box, nearest its centre first. Positions older than 15 minutes are left out. Every variable listed is optional and adds one operator.',
       },
       {
-        path: '/api/arcgis',
+        path: '/tigranpanelwebcam/api/arcgis',
         method: 'GET',
         summary: 'Queries a configured ArcGIS feature service.',
         params: [
@@ -342,14 +342,14 @@ export const API_GROUPS: ApiGroup[] = [
         returns: ['…feature collection'],
       },
       {
-        path: '/api/proxy-tiles',
+        path: '/tigranpanelwebcam/api/proxy-tiles',
         method: 'GET',
         summary: 'Same-origin raster tile proxy for basemaps that block cross-origin reads.',
         params: [{ name: 'url', required: true, desc: 'Upstream tile URL, https on `*.basemaps.cartocdn.com`. Any query string is dropped.' }],
         returns: ['…binary tile'],
       },
       {
-        path: '/api/geo',
+        path: '/tigranpanelwebcam/api/geo',
         method: 'GET',
         summary: 'Geolocates the calling client by IP.',
         returns: ['status', 'query', 'city', 'regionName', 'country', 'lat', 'lon', 'isp', 'org'],
@@ -362,25 +362,25 @@ export const API_GROUPS: ApiGroup[] = [
     blurb: 'Vulnerability, attack, and malware telemetry.',
     endpoints: [
       {
-        path: '/api/cyber-threats',
+        path: '/tigranpanelwebcam/api/cyber-threats',
         method: 'GET',
         summary: 'Recent CVE disclosures with rollup statistics.',
         returns: ['threats', 'stats'],
       },
       {
-        path: '/api/cyber-attacks',
+        path: '/tigranpanelwebcam/api/cyber-attacks',
         method: 'GET',
         summary: 'Botnet C2 servers from abuse.ch Feodo Tracker and researchers\' #C2 posts (TweetFeed), geolocated per address — listings and reports, not observed attacks.',
         returns: ['indicators', 'total', 'online', 'fetched_at', 'source', 'source_url', 'sources'],
       },
       {
-        path: '/api/malware',
+        path: '/tigranpanelwebcam/api/malware',
         method: 'GET',
         summary: 'Live malware C2 servers from ViriBack C2 Tracker and C2IntelFeeds, geolocated per address.',
         returns: ['threats', 'total', 'last_poll', 'stream', 'source', 'timestamp'],
       },
       {
-        path: '/api/malware/stream',
+        path: '/tigranpanelwebcam/api/malware/stream',
         method: 'GET',
         summary:
           'Server-sent events for the malware layer: a snapshot on connect, then new detections as the feeds list them.',
@@ -395,63 +395,63 @@ export const API_GROUPS: ApiGroup[] = [
       'The lookup tools behind the RECON panel. Every route takes a single subject and returns a normalised result, so they compose well in scripts.',
     endpoints: [
       {
-        path: '/api/osint/dns',
+        path: '/tigranpanelwebcam/api/osint/dns',
         method: 'GET',
         summary: 'Resolves A, AAAA, MX, NS, TXT, and SOA records.',
         params: [{ name: 'domain', required: true, desc: 'Domain to resolve.', example: 'example.com' }],
         returns: ['…record sets'],
       },
       {
-        path: '/api/osint/whois',
+        path: '/tigranpanelwebcam/api/osint/whois',
         method: 'GET',
         summary: 'Registration and registrar detail for a domain.',
         params: [{ name: 'domain', required: true, desc: 'Domain to look up.', example: 'example.com' }],
         returns: ['…registration record'],
       },
       {
-        path: '/api/osint/certs',
+        path: '/tigranpanelwebcam/api/osint/certs',
         method: 'GET',
         summary: 'Certificate transparency search — an effective passive subdomain enumerator.',
         params: [{ name: 'domain', required: true, desc: 'Apex domain to search.', example: 'example.com' }],
         returns: ['certificates', 'subdomains', 'total_certs', 'unique_subdomains', 'timestamp'],
       },
       {
-        path: '/api/osint/ip',
+        path: '/tigranpanelwebcam/api/osint/ip',
         method: 'GET',
         summary: 'Geolocation, ASN, and network ownership for an address.',
         params: [{ name: 'ip', required: true, desc: 'IPv4 or IPv6 address.', example: '8.8.8.8' }],
         returns: ['…address record'],
       },
       {
-        path: '/api/osint/shodan',
+        path: '/tigranpanelwebcam/api/osint/shodan',
         method: 'GET',
         summary: 'Exposed services, banners, and known vulnerabilities for a host.',
         params: [{ name: 'ip', required: true, desc: 'Address to query.', example: '8.8.8.8' }],
         returns: ['status', 'ports', 'hostnames', 'cpes', 'vulns', 'tags', 'detail'],
       },
       {
-        path: '/api/osint/portscan',
+        path: '/tigranpanelwebcam/api/osint/portscan',
         method: 'GET',
         summary: 'Shodan port scan of one host: open ports with service, product, version, banner and CVEs. Uses the Shodan host API when SHODAN_API_KEY is set, otherwise the keyless InternetDB record.',
         params: [{ name: 'target', required: true, desc: 'IP address or hostname to scan.', example: '8.8.8.8' }],
         returns: ['target', 'ip', 'source', 'ports', 'hostnames', 'domains', 'org', 'isp', 'asn', 'os', 'location', 'cpes', 'vulns', 'tags', 'last_update', 'note'],
       },
       {
-        path: '/api/osint/bgp',
+        path: '/tigranpanelwebcam/api/osint/bgp',
         method: 'GET',
         summary: 'ASN, prefix, and peering relationships.',
         params: [{ name: 'query', required: true, desc: 'ASN, prefix, or IP.', example: 'AS15169' }],
         returns: ['…routing record'],
       },
       {
-        path: '/api/osint/mac',
+        path: '/tigranpanelwebcam/api/osint/mac',
         method: 'GET',
         summary: 'Resolves a MAC address or OUI prefix to its hardware vendor.',
         params: [{ name: 'mac', required: true, desc: 'MAC address or OUI prefix.', example: '00:1A:2B:3C:4D:5E' }],
         returns: ['mac', 'prefix', 'vendor', 'address', 'detail'],
       },
       {
-        path: '/api/osint/phone',
+        path: '/tigranpanelwebcam/api/osint/phone',
         method: 'GET',
         summary: 'Validates and classifies a phone number in E.164 form.',
         params: [{ name: 'number', required: true, desc: 'Number in international format.', example: '+442071234567' }],
@@ -468,21 +468,21 @@ export const API_GROUPS: ApiGroup[] = [
         ],
       },
       {
-        path: '/api/osint/github',
+        path: '/tigranpanelwebcam/api/osint/github',
         method: 'GET',
         summary: 'Public profile metadata for a GitHub account.',
         params: [{ name: 'user', required: true, desc: 'GitHub username.', example: 'torvalds' }],
         returns: ['username', 'name', 'bio', 'company', 'location', 'blog', 'email', 'twitter', 'public_repos'],
       },
       {
-        path: '/api/osint/leaks',
+        path: '/tigranpanelwebcam/api/osint/leaks',
         method: 'GET',
         summary: 'Checks an address against known breach corpora.',
         params: [{ name: 'email', required: true, desc: 'Email address to check.' }],
         returns: ['breached', 'breaches', 'data_exposed', 'detail'],
       },
       {
-        path: '/api/osint/hudsonrock',
+        path: '/tigranpanelwebcam/api/osint/hudsonrock',
         method: 'GET',
         summary: 'Reports whether an asset appears in Hudson Rock\'s infostealer corpus — machines compromised by credential-stealing malware.',
         params: [
@@ -492,14 +492,14 @@ export const API_GROUPS: ApiGroup[] = [
         returns: ['query', 'type', 'compromised', 'stealers', 'total_corporate_services', 'total_user_services', 'totalStealers', 'employees', 'users'],
       },
       {
-        path: '/api/osint/cve',
+        path: '/tigranpanelwebcam/api/osint/cve',
         method: 'GET',
         summary: 'Full NVD record for a single CVE identifier.',
         params: [{ name: 'cve', required: true, desc: 'CVE ID.', example: 'CVE-2021-44228' }],
         returns: ['id', 'description', 'cvss', 'cvss_vector', 'severity', 'published', 'references', 'source'],
       },
       {
-        path: '/api/osint/sanctions',
+        path: '/tigranpanelwebcam/api/osint/sanctions',
         method: 'GET',
         summary: 'Searches the OpenSanctions mirror of the US OFAC SDN list.',
         params: [
@@ -510,14 +510,14 @@ export const API_GROUPS: ApiGroup[] = [
         returns: ['schema', 'total', 'source', 'timestamp'],
       },
       {
-        path: '/api/osint/threats',
+        path: '/tigranpanelwebcam/api/osint/threats',
         method: 'GET',
         summary: 'Reputation and threat-intel enrichment for an indicator.',
         params: [{ name: 'query', required: true, desc: 'IP, domain, or file hash.' }],
         returns: ['…enrichment record'],
       },
       {
-        path: '/api/osint/sweep',
+        path: '/tigranpanelwebcam/api/osint/sweep',
         method: 'GET',
         summary: 'Sweeps a single address or a CIDR range for reachable hosts.',
         params: [
@@ -535,7 +535,7 @@ export const API_GROUPS: ApiGroup[] = [
     blurb: 'Active scanning, delegated to a separate backend so the web tier never runs scans itself.',
     endpoints: [
       {
-        path: '/api/scanner',
+        path: '/tigranpanelwebcam/api/scanner',
         method: 'GET',
         summary: 'Runs a scan against a target via the OSIRIS scanner backend.',
         params: [
@@ -560,7 +560,7 @@ export const API_GROUPS: ApiGroup[] = [
     blurb: 'Link analysis over entities surfaced elsewhere in the platform.',
     endpoints: [
       {
-        path: '/api/entity/expand',
+        path: '/tigranpanelwebcam/api/entity/expand',
         method: 'GET',
         summary: 'Expands one graph node into its neighbours.',
         params: [
@@ -578,7 +578,7 @@ export const API_GROUPS: ApiGroup[] = [
       'Gemini-backed correlation over feed data you supply. All three are POST, all three are rate limited to 5 requests per minute per IP.',
     endpoints: [
       {
-        path: '/api/ai/analyze',
+        path: '/tigranpanelwebcam/api/ai/analyze',
         method: 'POST',
         summary: 'Cross-feed correlation and threat assessment over an intelligence context.',
         returns: ['…analysis'],
@@ -593,11 +593,11 @@ export const API_GROUPS: ApiGroup[] = [
 }`,
       },
       {
-        path: '/api/ai/briefing',
+        path: '/tigranpanelwebcam/api/ai/briefing',
         method: 'POST',
         summary: 'Structured threat briefing in the style of a daily intelligence product.',
         returns: ['…briefing'],
-        notes: 'Same `IntelligenceContext` body and same rate limit as `/api/ai/analyze`.',
+        notes: 'Same `IntelligenceContext` body and same rate limit as `/tigranpanelwebcam/api/ai/analyze`.',
         bodyExample: `{
   "earthquakes": [],
   "news": [],
@@ -607,7 +607,7 @@ export const API_GROUPS: ApiGroup[] = [
 }`,
       },
       {
-        path: '/api/ai/overview',
+        path: '/tigranpanelwebcam/api/ai/overview',
         method: 'POST',
         summary: 'One-click read-out for the Alerts or Markets panel. Alerts also return a structured brief: threads by theatre, perspective and seismic summary.',
         returns: ['mode', 'overview', 'highlights', 'generatedBy', 'generatedAt', 'brief'],
@@ -628,13 +628,13 @@ export const API_GROUPS: ApiGroup[] = [
       'OI Assist, a model on your own key that works the map in conversation, and a prediction engine on live OSIRIS intelligence: it casts the actors who decide a question, plays them against each other over dated periods in several parallel worlds, and a report agent writes the predicted path with a calibrated figure. Your model key is sent in headers and never stored. Also served as an MCP server at /api/mcp; see OI guide.',
     endpoints: [
       {
-        path: '/api/oi',
+        path: '/tigranpanelwebcam/api/oi',
         method: 'GET',
         summary: 'What the service offers: providers and their default models, run depths and their model-call counts, limits and endpoints.',
         returns: ['name', 'version', 'credit', 'providers', 'depths', 'limits', 'auth', 'endpoints'],
       },
       {
-        path: '/api/oi/models',
+        path: '/tigranpanelwebcam/api/oi/models',
         method: 'POST',
         summary: 'The models your key can use, straight from the provider. Doubles as a key check: a rejected key fails here, before a run spends anything.',
         returns: ['provider', 'ok', 'listed', 'models', 'default'],
@@ -646,7 +646,7 @@ export const API_GROUPS: ApiGroup[] = [
 }`,
       },
       {
-        path: '/api/oi/runs',
+        path: '/tigranpanelwebcam/api/oi/runs',
         method: 'POST',
         summary: 'Start a prediction. Answers 202 at once with the run id, a link to watch it on the globe, and a run token for steering it.',
         returns: ['id', 'status', 'phase', 'watch_url', 'events_url', 'run_token', 'progress'],
@@ -660,7 +660,7 @@ export const API_GROUPS: ApiGroup[] = [
 }`,
       },
       {
-        path: '/api/oi/runs/{id}',
+        path: '/tigranpanelwebcam/api/oi/runs/{id}',
         method: 'GET',
         summary: 'A run summary: phase and progress, the simulated periods, the worlds pooled period by period, each world with its events, the cast with their personas, and once written, the report: the predicted path, what each actor does, how each world ended, drivers, scenarios, signposts and dissent, with the sources they quote.',
         params: [
@@ -671,20 +671,20 @@ export const API_GROUPS: ApiGroup[] = [
         notes: '`kind` is `binary` (a probability of YES), `choice` (a share for each of `outcomes`) or `number` (an `estimate` with an 80% `low`–`high` range, in `unit`); `answer` says it in words either way. On a question about a price, `measure` names it (ticker, level, side, touch or close), and `baseline` gives the statistical baseline from its own history (`probability_pct` or a `p10`–`p90` range) and, once the run is done, `simulated`: the worlds’ events priced across the market’s own paths. `market` is the id of the source (an `odds` source, with `odds.probability_pct`) that is a prediction market on this same question. Anyone with the id can read a run: that is how a prediction is shared. Runs are kept for three hours after they finish.',
       },
       {
-        path: '/api/oi/runs/{id}/events',
+        path: '/tigranpanelwebcam/api/oi/runs/{id}/events',
         method: 'GET',
         summary: 'The run as it happens, over Server-Sent Events: phases, actors and relations, the cast and the simulated clock, every move, event and world standing, the worlds pooled after each period, injected events and the report.',
         returns: ['…SSE event stream'],
         notes: 'Each event is `id: <seq>` and `data: <json>`, with a `t` field naming its type. The stream replays from the start, follows live, and closes after `end`. Reconnect with `Last-Event-ID` (or `?after=<seq>`) to resume.',
       },
       {
-        path: '/api/oi/trending',
+        path: '/tigranpanelwebcam/api/oi/trending',
         method: 'GET',
         summary: 'What the world is betting on: the busiest open questions on Polymarket that can be predicted (not games, at least two weeks out), each with the crowd’s price of YES. No key; kept ten minutes.',
         returns: ['items[].question', 'items[].probability', 'items[].event', 'items[].url', 'items[].closes'],
       },
       {
-        path: '/api/oi/assist',
+        path: '/tigranpanelwebcam/api/oi/assist',
         method: 'POST',
         summary: "One step of an OI Assist conversation: send the conversation and what is on the map; get back what OI says and the actions it wants taken (go_to, layers, find, highlight, show, markets, open, map_view, forecast, clear).",
         returns: ['step.say', 'step.actions', 'step.done', 'usage'],
@@ -697,7 +697,7 @@ export const API_GROUPS: ApiGroup[] = [
 }`,
       },
       {
-        path: '/api/oi/runs/{id}/ask',
+        path: '/tigranpanelwebcam/api/oi/runs/{id}/ask',
         method: 'POST',
         summary: 'Question the report agent, or any actor that played (by id), about a run. Uses your key again.',
         returns: ['id', 'target', 'reply'],
@@ -710,7 +710,7 @@ export const API_GROUPS: ApiGroup[] = [
 }`,
       },
       {
-        path: '/api/oi/runs/{id}/inject',
+        path: '/tigranpanelwebcam/api/oi/runs/{id}/inject',
         method: 'POST',
         summary: "God's-eye view: drop an event into a running simulation. It happens in every world in the next period of simulated time.",
         returns: ['id', 'queued', 'lands_in_period'],
@@ -722,7 +722,7 @@ export const API_GROUPS: ApiGroup[] = [
 }`,
       },
       {
-        path: '/api/oi/runs/{id}',
+        path: '/tigranpanelwebcam/api/oi/runs/{id}',
         method: 'DELETE',
         summary: 'Cancel a running prediction.',
         returns: ['id', 'cancelled', 'status'],
@@ -730,7 +730,7 @@ export const API_GROUPS: ApiGroup[] = [
         requiresAuth: true,
       },
       {
-        path: '/api/mcp',
+        path: '/tigranpanelwebcam/api/mcp',
         method: 'POST',
         summary: 'OI and live OSIRIS intelligence as an MCP server (Streamable HTTP, stateless) for agents such as Hermes, Claude and Cursor.',
         returns: ['jsonrpc', 'id', 'result'],
@@ -751,7 +751,7 @@ export const API_GROUPS: ApiGroup[] = [
       'Push entities from an external platform into the Common Operating Picture, and stream the merged picture back out.',
     endpoints: [
       {
-        path: '/api/sdk/ingest',
+        path: '/tigranpanelwebcam/api/sdk/ingest',
         method: 'POST',
         summary: 'Accepts Polybolos-format entities from an external system and merges them into the map.',
         returns: ['accepted', 'rejected', 'errors', 'timestamp'],
@@ -777,13 +777,13 @@ export const API_GROUPS: ApiGroup[] = [
 }`,
       },
       {
-        path: '/api/sdk/ingest',
+        path: '/tigranpanelwebcam/api/sdk/ingest',
         method: 'GET',
         summary: 'Reports how many external entities are currently held, plus recent ingest history.',
         returns: ['sdk', 'version', 'entityCount', 'recentIngestions', 'timestamp'],
       },
       {
-        path: '/api/sdk/stream',
+        path: '/tigranpanelwebcam/api/sdk/stream',
         method: 'GET',
         summary: 'Server-Sent Events stream of normalised entities as they arrive.',
         returns: ['…SSE event stream'],
@@ -798,7 +798,7 @@ export const API_GROUPS: ApiGroup[] = [
     blurb: 'Inbound hooks from external services.',
     endpoints: [
       {
-        path: '/api/github-webhook',
+        path: '/tigranpanelwebcam/api/github-webhook',
         method: 'POST',
         summary: 'Receives GitHub repository events.',
         returns: ['success', 'message', 'error'],

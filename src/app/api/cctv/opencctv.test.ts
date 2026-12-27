@@ -79,7 +79,7 @@ describe('mapRecord', () => {
       feed_type: 'image',
       feed_url: 'http://infobanjirjps.selangor.gov.my/InfoBanjir.WebAdmin/CCTV_Image/14.jpg',
     });
-    expect(cam?.feed_url).toBe('/api/cctv/proxy?url=http%3A%2F%2Finfobanjirjps.selangor.gov.my%2FInfoBanjir.WebAdmin%2FCCTV_Image%2F14.jpg');
+    expect(cam?.feed_url).toBe('/tigranpanelwebcam/api/cctv/proxy?url=http%3A%2F%2Finfobanjirjps.selangor.gov.my%2FInfoBanjir.WebAdmin%2FCCTV_Image%2F14.jpg');
     // Everything else is loaded straight from the source.
     expect(mapRecord({ ...sampleRow, feed_type: 'image', feed_url: 'https://cam.example/1.jpg' })?.feed_url).toBe('https://cam.example/1.jpg');
   });

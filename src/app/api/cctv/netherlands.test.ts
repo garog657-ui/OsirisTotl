@@ -22,7 +22,7 @@ describe('parseRwsCameras', () => {
       name: 'A1 — Amersfoort',
       city: 'Amersfoort',
       country: 'Netherlands',
-      feed_url: '/api/cctv/proxy?url=https%3A%2F%2Fstream.inmoves.nl%2F62',
+      feed_url: '/tigranpanelwebcam/api/cctv/proxy?url=https%3A%2F%2Fstream.inmoves.nl%2F62',
       external_url: 'https://stream.inmoves.nl/62/embed',
       source: 'Rijkswaterstaat',
     }]);

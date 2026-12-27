@@ -78,7 +78,7 @@ export function hostsInBox(hosts: NetHost[], box: LngLatBox): NetHost[] {
 
 export async function loadCutoutCameras(box: LngLatBox, signal?: AbortSignal): Promise<CutoutCamera[]> {
   for (let attempt = 0; attempt < 3; attempt++) {
-    const res = await fetch(`/api/cctv?bbox=${formatBox(box)}`, { signal });
+    const res = await fetch(`/tigranpanelwebcam/api/cctv?bbox=${formatBox(box)}`, { signal });
     if (!res.ok) throw new Error(`Cameras HTTP ${res.status}`);
     const body = await res.json();
     const cameras = Array.isArray(body.cameras) ? body.cameras as CutoutCamera[] : [];
@@ -96,8 +96,8 @@ export async function loadCutoutHosts(box: LngLatBox, signal?: AbortSignal, onPa
   let malware: NetHost[] = [], c2: NetHost[] = [];
   const now = () => hostsInBox([...malware, ...c2], box);
   await Promise.all([
-    read('/api/malware').then(d => { malware = hostsFromMalware(d?.threats); if (!signal?.aborted) onPartial?.(now()); }),
-    read('/api/cyber-attacks').then(d => { c2 = hostsFromC2(d?.indicators); if (!signal?.aborted) onPartial?.(now()); }),
+    read('/tigranpanelwebcam/api/malware').then(d => { malware = hostsFromMalware(d?.threats); if (!signal?.aborted) onPartial?.(now()); }),
+    read('/tigranpanelwebcam/api/cyber-attacks').then(d => { c2 = hostsFromC2(d?.indicators); if (!signal?.aborted) onPartial?.(now()); }),
   ]);
   return now();
 }
