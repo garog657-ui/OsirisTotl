@@ -49,6 +49,8 @@ export default function ViewBelow({ lat, lng, altKm, headingDeg, accent, corner 
     const box = boxRef.current;
     if (!box) return;
     const start = startRef.current;
+    maplibregl.setWorkerUrl(new URL("/tigranpanelwebcam/maplibre/maplibre-gl-worker.mjs", window.location.origin).href);
+
     const map = new maplibregl.Map({
       container: box,
       style: {
