@@ -10,7 +10,7 @@ import { WindParticles } from '@/lib/wind-particles';
 import { AtCentre, BoxShell, Choice, clock, DAYS, IconButton, Legend, ResetButton, TextButton, TimeReadout, TimeTrack, Tune } from '@/components/TimeBox';
 
 /**
- * OSIRIS — the Wind layer: its streamlines (or, with the layer's Particles
+ * TIGRAN PANEL — the Wind layer: its streamlines (or, with the layer's Particles
  * option, its particles), and the small box that holds its time slider and
  * controls.
  *

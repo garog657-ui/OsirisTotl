@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ChevronUp, Power, SlidersHorizontal, type LucideIcon } from 'lucide-react';
 
 /**
- * OSIRIS — the small boxes that hold a weather layer's time and controls
+ * TIGRAN PANEL — the small boxes that hold a weather layer's time and controls
  * (WindBar, RainBar). They stack in one dock at the bottom left, above the
  * 3D/2D and MAP/SAT strip and in line with it. Each folds to a chip that
  * still shows the time its layer is drawn at, and its power button turns the

@@ -617,7 +617,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
         // A failed constructor leaves its canvas behind; the next attempt needs a clean container.
         container.innerHTML = '';
         if (canvasContextAttributes === attributeFallbacks[attributeFallbacks.length - 1]) throw e;
-        console.warn('[OSIRIS] WebGL context rejected, retrying with weaker attributes:', e instanceof Error ? e.message : e);
+        console.warn('[TIGRAN PANEL] WebGL context rejected, retrying with weaker attributes:', e instanceof Error ? e.message : e);
       }
     }
     if (!map) return;
@@ -646,7 +646,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
       const flightGov = boot.flightGov;
       const flightMil = boot.flightMilitary;
 
-      // Create icons — OSIRIS Unified Palette
+      // Create icons — TIGRAN PANEL Unified Palette
       createIcon(map, 'plane-cyan', flightCom, 24);   
       createIcon(map, 'plane-green', flightPriv, 24);   
       createIcon(map, 'plane-pink', flightGov, 24);    
@@ -1101,7 +1101,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
         'text-offset': [0, 1.5], 'text-allow-overlap': false,
       }, paint: { 'text-color': ['match', ['get','status'], 'DANGER','#D32F2F', 'WARNING','#E65100', '#7E57C2'], 'text-halo-color': '#000', 'text-halo-width': 1 }});
 
-      // ══ OSIRIS SDK — Lattice Intelligence Mesh ══
+      // ══ TIGRAN PANEL SDK — Lattice Intelligence Mesh ══
       // Polybolos Style: Delicate, translucent, steel-blue splined mesh
 
       // ── SEA domain (Distinct Solid Lines) ──
@@ -1759,14 +1759,14 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
         ],
         list: { heading: 'Headlines that mention it', items: headlines.map(h => ({ text: h.title || '', href: h.url, meta: [h.source, relativeTime(h.published)].filter(Boolean).join(' · ') })) },
         note: count > 0 ? 'Zone and severity are kept by hand; the headlines are live.' : 'Zone and severity are kept by hand.',
-        source: 'OSIRIS watch list',
+        source: 'TIGRAN PANEL watch list',
         coords,
         actions: [{ label: 'Live map', href: p.sourceUrl }],
       }));
     });
 
 
-    // ── OSIRIS SDK link click ──
+    // ── TIGRAN PANEL SDK link click ──
     const SDK_SOURCE_URLS: Record<string, string> = {
       'AIS Maritime': 'https://www.marinetraffic.com',
       'AIS Stream': 'https://aisstream.io',
@@ -1792,9 +1792,9 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
             { label: 'From', value: p.fromName || 'Origin' },
             { label: 'To', value: p.toName || 'Destination' },
             { label: 'Domain', value: p.domain === 'SEA' ? 'Sea' : p.domain === 'AIR' ? 'Air' : 'Intelligence' },
-            { label: 'Source', value: p.source || 'OSIRIS' },
+            { label: 'Source', value: p.source || 'TIGRAN PANEL' },
           ],
-          source: 'OSIRIS SDK',
+          source: 'TIGRAN PANEL SDK',
           coords: [coords.lng, coords.lat],
           actions: [{ label: 'Open source', href: srcUrl }],
         }));
@@ -1864,7 +1864,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
           { label: 'Network', value: known(p.as), wide: true },
           { label: 'Type', value: self || ble ? '' : titleCase(String(p.type || '').replace(/_/g, ' ')) },
         ],
-        source: ble ? 'Bluetooth scan' : 'OSIRIS Recon',
+        source: ble ? 'Bluetooth scan' : 'TIGRAN PANEL Recon',
         coords,
         actions: isIp ? [{ label: 'Shodan host', href: `https://www.shodan.io/host/${encodeURIComponent(p.id)}` }] : [],
       }));
@@ -1888,7 +1888,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
           { label: 'Active threats', value: String(activeThreats.length), tone: activeThreats.length ? riskTone : undefined },
         ],
         list: { heading: 'Active threats', items: activeThreats.map(t => ({ text: String(t) })) },
-        source: 'OSIRIS supply chain',
+        source: 'TIGRAN PANEL supply chain',
         coords,
         actions: [satelliteView(coords[0], coords[1])],
       }));
@@ -2132,7 +2132,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
         facts: [
           { label: 'Owner / operator', value: p.owner ? String(p.owner) : '', wide: true },
         ],
-        source: 'OSIRIS nuclear register',
+        source: 'TIGRAN PANEL nuclear register',
         coords,
         actions: [{ label: 'Reference', href: p.sourceUrl }, satelliteView(coords[0], coords[1], 14)],
       }));
@@ -2198,7 +2198,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
           { label: 'Risk', value: titleCase(p.risk || 'unknown'), tone: riskTone },
         ],
         facts: [{ label: 'Role', value: share ? '' : shareText, wide: true }],
-        source: ais ? 'OSIRIS · live AIS' : 'OSIRIS',
+        source: ais ? 'TIGRAN PANEL · live AIS' : 'TIGRAN PANEL',
         coords,
         actions: [satelliteView(coords[0], coords[1], 9)],
       }));
@@ -2749,7 +2749,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
     setGeo('radiation', activeLayers.radiation && data.radiation ? data.radiation.map((r: any) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [r.lng, r.lat] }, properties: { name: r.name, city: r.city, country: r.country, reading: r.reading, status: r.status, network: r.network } })) : []);
   }, [mapReady, data.radiation, activeLayers.radiation, setGeo]);
 
-  // ══ OSIRIS SDK — Lattice Sensor Mesh ══
+  // ══ TIGRAN PANEL SDK — Lattice Sensor Mesh ══
   // Uses real submarine cable data for SEA domain, curated routes for AIR/INTEL
   useEffect(() => {
     if (!mapReady) return;
@@ -3070,7 +3070,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
               'fog-color': '#04040A',
               'fog-ground-blend': 0.9,
             });
-          } catch (e) { console.warn('[OSIRIS] Suppressed error:', e instanceof Error ? e.message : e); }
+          } catch (e) { console.warn('[TIGRAN PANEL] Suppressed error:', e instanceof Error ? e.message : e); }
         } else {
           if (map.getPitch() > 0.5) map.easeTo({ pitch: 0, duration: 350 });
         }
@@ -3190,7 +3190,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
         if (map.getLayer('osiris-3d-buildings')) map.removeLayer('osiris-3d-buildings');
       }
     } catch (e) {
-      console.warn('[OSIRIS] 3D terrain toggle error:', e);
+      console.warn('[TIGRAN PANEL] 3D terrain toggle error:', e);
     }
   }, [mapReady, activeLayers.terrain_3d]);
 
@@ -3276,7 +3276,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
     if (!map.getLayer('wind-credit')) map.addLayer({ id: 'wind-credit', type: 'circle', source: 'wind-credit' });
   }, [mapReady, activeLayers.wind, mapStyle]);
 
-  // OSIRIS OI — a prediction drawn as it happens: actors, the events of the
+  // TIGRAN PANEL OI — a prediction drawn as it happens: actors, the events of the
   // simulated worlds and arcs through the sky (see lib/oi/globe). The page feeds it
   // run state directly, so the map does not re-render on every event; the
   // layer re-adds itself after a style change.
@@ -3753,7 +3753,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
       syncLidarLayers(map, lidar, prevLidarRef.current);
       prevLidarRef.current = lidar ?? null;
     } catch (e) {
-      console.warn('[OSIRIS] lidar overlay failed:', e);
+      console.warn('[TIGRAN PANEL] lidar overlay failed:', e);
     }
   }, [mapReady, lidar]);
 

@@ -12,7 +12,7 @@ import { getVision, nextVision, setVision, subscribeVision, visionLabel } from '
 import CockpitVision from '@/components/CockpitVision';
 
 /**
- * OSIRIS — flight HUD for the 3D and cockpit views
+ * TIGRAN PANEL — flight HUD for the 3D and cockpit views
  *
  * A heading tape, speed and altitude readouts and the controls to look
  * around, switch vision and leave. In the cockpit it also draws a horizon

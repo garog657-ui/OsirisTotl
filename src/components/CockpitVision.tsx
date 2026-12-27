@@ -5,7 +5,7 @@ import type { Map as MlMap } from 'maplibre-gl';
 import type { Vision } from '@/lib/cockpit-vision';
 
 /**
- * OSIRIS — night-vision and thermal looks for the 3D and cockpit views.
+ * TIGRAN PANEL — night-vision and thermal looks for the 3D and cockpit views.
  * A colour filter on the map canvas plus a tube overlay. They restyle the
  * picture only: "thermal" colours by brightness, not by real temperature.
  * Palettes follow God's Eye View (MIT).

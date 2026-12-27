@@ -8,7 +8,7 @@ import { bracketTime } from '@/lib/wind-layer';
 import { AtCentre, BoxShell, Choice, clock, IconButton, Legend, ResetButton, TextButton, TimeReadout, TimeTrack, Tune } from '@/components/TimeBox';
 
 /**
- * OSIRIS — the Rain layer: RainViewer's radar mosaic, and the small box that
+ * TIGRAN PANEL — the Rain layer: RainViewer's radar mosaic, and the small box that
  * plays its last two hours as a loop.
  *
  * Every frame (one each ten minutes, see /api/rain) is its own raster layer.

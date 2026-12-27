@@ -12,7 +12,7 @@ import type { EntityHit } from '@/lib/entity-search';
 import EntitySearch from '@/components/EntitySearch';
 
 /**
- * OSIRIS — selected aircraft readout
+ * TIGRAN PANEL — selected aircraft readout
  *
  * Clicking an aircraft opens this card in place of the old popup, which was
  * pinned to a position up to several minutes old. The card follows the
