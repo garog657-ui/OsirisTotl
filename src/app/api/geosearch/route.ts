@@ -14,7 +14,7 @@ export const maxDuration = 20;
  * answers.
  *
  * Without OSIRIS_GEOCODER_URL, this route asks the shared search of the
- * deployment that runs osirisai.live (/tigranpanelwebcam/api/geosearch/shared, through
+ * deployment that runs osirisai.live (/api/geosearch/shared, through
  * lib/geocoder.ts), so a copy on someone's own machine searches the same
  * geocoder with nothing to set up. SHARED_SEARCH_URL points it elsewhere, or
  * `off` turns it off.

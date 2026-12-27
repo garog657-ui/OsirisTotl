@@ -43,7 +43,7 @@ export interface NjtaCamera {
 
 /** The cameras in the camera page's map data, by road. Exported for tests. */
 export function readCameraPage(html: string): Record<string, NjtaCamera[]> {
-  const attr = html.match(/tigranpanelwebcam/data-block-config="([^"]*)"/)?.[1];
+  const attr = html.match(/data-block-config="([^"]*)"/)?.[1];
   if (!attr) throw new Error('NJTA cameras: no map data on the page');
   const config = JSON.parse(attr
     .replace(/&quot;/g, '"')

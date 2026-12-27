@@ -168,7 +168,7 @@ function classify(status: number, body: string, provider: string, key: string, r
   if (status === 404) return new ProviderError('model', `${provider} does not know that model${said}`, status);
   if (status === 400 || status === 422) {
     // Some providers answer a bad key with 400.
-    if (/tigranpanelwebcam/api[ _-]?key|unauthori[sz]ed|invalid.*key|authentication/i.test(detail)) {
+    if (/api[ _-]?key|unauthori[sz]ed|invalid.*key|authentication/i.test(detail)) {
       return new ProviderError('auth', `${provider} rejected the key${said}`, status);
     }
     // A request field the model will not take: the caller can drop it and try again.
