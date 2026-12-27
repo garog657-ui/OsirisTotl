@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
-  if (pathname.startsWith("/login") || pathname.startsWith("/_next") || pathname === "/tigranpanel.png") {
+  if (pathname.startsWith("/login") || pathname.startsWith("/_next") || pathname.endsWith("/tigranpanel.png")) {
     return NextResponse.next();
   }
   const key = req.cookies.get("tigran_key")?.value;

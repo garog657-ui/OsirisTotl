@@ -33,7 +33,7 @@ export default function LoginPage() {
   return (
     <main className="min-h-screen bg-black flex items-center justify-center p-4">
       <div className="w-full max-w-md bg-surface border border-gold/30 rounded p-6">
-        <img src="/tigranpanel.png" alt="TIGRAN PANEL" className="w-32 mx-auto mb-4" />
+        <img src="/tigranpanelwebcam/tigranpanel.png" alt="TIGRAN PANEL" className="w-32 mx-auto mb-4" />
         <h1 className="text-gold text-2xl tracking-[0.3em] text-center">TIGRAN PANEL</h1>
         <p className="text-white/40 text-xs tracking-widest text-center mb-6">PRIVATE GLOBAL WEBCAM</p>
         <input
