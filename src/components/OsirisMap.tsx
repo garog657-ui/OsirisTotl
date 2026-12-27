@@ -565,7 +565,7 @@ function OsirisMap({ data, activeLayers, onEntityClick, onMouseCoords, onRightCl
        backup instead: Dark Matter over OpenFreeMap's tiles
        (lib/basemap/dark-matter-backup.json). */
     const origin = window.location.origin;
-    const styleUrl = `${origin}/api/basemap/style`;
+    const styleUrl = `${origin}/tigranpanelwebcam/api/basemap/style`;
 
     const container = containerRef.current;
     maplibregl.setWorkerUrl(`/vendor/maplibre/${maplibregl.getVersion()}/maplibre-gl-worker.mjs`);
