@@ -1,51 +1,25 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { SESSION_COOKIE, verifySessionToken } from './lib/auth';
 
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
-
-function stripBasePath(pathname: string) {
-  if (BASE_PATH && pathname.startsWith(BASE_PATH)) {
-    return pathname.slice(BASE_PATH.length) || '/';
-  }
-  return pathname;
+const STATIC_EXT = /\.(?:json|webmanifest|ico|png|jpg|jpeg|webp|svg|gif|css|js|mjs|wasm|map|txt|xml|woff|woff2)$/i;
+const PUBLIC_PREFIXES = ["/login", "/_next", "/api/", "/data/", "/vendor/", "/maplibre/", "/favicon", "/android-chrome", "/site.webmanifest", "/places.json"];
+function isPublicPath(pathname: string) {
+  return PUBLIC_PREFIXES.some(p => pathname.startsWith(p)) || pathname.includes("/maplibre/") || STATIC_EXT.test(pathname);
 }
 
-export async function middleware(req: NextRequest) {
-  const pathname = stripBasePath(req.nextUrl.pathname);
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
 
-  if (
-    pathname.startsWith('/_next') ||
-    pathname === '/favicon.ico' ||
-    /\.(svg|png|jpg|jpeg|gif|webp|ico|css|js|map)$/.test(pathname)
-  ) {
+export function middleware(req: NextRequest) {
+  const { pathname } = req.nextUrl;
+  if (isPublicPath(pathname) || pathname.startsWith("/login") || pathname.startsWith("/_next") || pathname.includes("/maplibre/") || pathname.endsWith("/tigranpanel.png")) {
     return NextResponse.next();
   }
-
-  const isPublic =
-    pathname === '/login' ||
-    pathname.startsWith('/login/') ||
-    pathname === '/api/auth/login' ||
-    pathname === '/api/auth/logout';
-
-  if (isPublic) return NextResponse.next();
-
-  const token = req.cookies.get(SESSION_COOKIE)?.value;
-  const session = await verifySessionToken(token);
-
-  if (!session) {
-    if (pathname.startsWith('/api/')) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
-    const loginUrl = new URL(`${BASE_PATH}/login`, req.url);
-    const cb = `${pathname}${req.nextUrl.search}`;
-    loginUrl.searchParams.set('callbackUrl', cb === '/login' ? '/' : cb);
-    return NextResponse.redirect(loginUrl);
+  const key = req.cookies.get("tigran_key")?.value;
+  if (!key) {
+    return NextResponse.redirect(new URL("/tigranpanelwebcam/login", req.url));
   }
-
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
+  matcher: ["/((?!api|_next|favicon.ico).*)"],
 };
